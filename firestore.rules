@@ -1,8 +1,7 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // بدون تسجيل دخول: مفتوحة لمجموعتي السجل فقط
-    match /girls_students/{id} { allow read, write: if true; }
-    match /girls_meta/{id}     { allow read, write: if true; }
+    match /girls2_students/{id} { allow read, write: if true; }
+    match /girls2_meta/{id}     { allow read, write: if true; }
   }
 }
