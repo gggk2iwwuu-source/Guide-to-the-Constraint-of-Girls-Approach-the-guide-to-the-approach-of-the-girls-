@@ -666,6 +666,8 @@
     .pr-tbl tr.pr-blank td{ height:11.5mm; background:#fff; }
   }
   .hero::after{ content:'✿ ❀ ✿'; position:absolute; top:10px; inset-inline:0; text-align:center; color:rgba(255,255,255,.35); font-size:15px; letter-spacing:10px; pointer-events:none; }
+  .hero .credit{ font-size:12px; font-weight:700; color:rgba(255,255,255,.75); margin:2px 0 10px; letter-spacing:.3px; }
+  @media print{ .hero .credit{ display:none; } }
 </style>
 </head>
 <body>
@@ -674,6 +676,7 @@
   <h1>ثانوية نهج البلاغة الأهلية للبنات</h1>
   <div class="tagline">سجل القيود</div>
   <div class="rule"></div>
+  <div class="credit">تصميم: علي محمد دينار</div>
   <div class="count-row">
     <span>عدد القيود: <b id="totalCount">—</b></span>
     <span class="sync-link" onclick="window.refreshFromServer && window.refreshFromServer()">تحديث</span>
