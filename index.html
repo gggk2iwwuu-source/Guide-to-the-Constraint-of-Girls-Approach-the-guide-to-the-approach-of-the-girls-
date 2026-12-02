@@ -785,10 +785,9 @@
 <div class="sheet-overlay" id="loginOverlay">
   <div class="sheet">
     <div class="sheet-handle"></div>
-    <h2>تسجيل دخول الإدارة</h2>
-    <div class="imp-note" style="margin:0 0 12px">يلزم الدخول لمزامنة السجل مع قاعدة البيانات. البحث والعرض يعملان دونه.</div>
-    <div class="field"><label>البريد الإلكتروني</label><input type="email" id="l_email" dir="ltr" autocomplete="username" style="text-align:right"></div>
-    <div class="field"><label>كلمة المرور</label><input type="password" id="l_pass" dir="ltr" autocomplete="current-password" style="text-align:right"></div>
+    <h2>دخول الإدارة</h2>
+    <div class="imp-note" style="margin:0 0 12px">يلزم الدخول لمزامنة السجل مع قاعدة البيانات. البحث والعرض يعملان دونه. أدخل كلمة مرور الإدارة فقط.</div>
+    <div class="field"><label>كلمة المرور</label><input type="password" id="l_pass" dir="ltr" autocomplete="current-password" autofocus style="text-align:right"></div>
     <div class="sheet-actions">
       <button class="btn secondary" id="loginCancel">لاحقاً</button>
       <button class="btn primary" id="loginGo">دخول</button>
@@ -830,17 +829,19 @@ setTimeout(function(){
 }, 4000);
 </script>
 <script type="module">
-// === ضع هنا إعدادات مشروع Firebase الجديد (انظر ملف README-الربط.md) ===
+// إعدادات مشروع Firebase: nahj-girls
 const firebaseConfig = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  storageBucket: "PASTE_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "PASTE_SENDER_ID",
-  appId: "PASTE_APP_ID"
+  apiKey: "AIzaSyDXkL3iUPjlYMWq9vI-gbMeKx7WZRqckEk",
+  authDomain: "nahj-girls.firebaseapp.com",
+  projectId: "nahj-girls",
+  storageBucket: "nahj-girls.firebasestorage.app",
+  messagingSenderId: "916075918585",
+  appId: "1:916075918585:web:a4cd1248f27017e7ee5e28"
 };
-// true = المزامنة تتطلب تسجيل دخول الإدارة (موصى به لحماية بيانات الطالبات)
-const REQUIRE_LOGIN = true;
+// false = بدون تسجيل دخول (القواعد في Firebase مفتوحة). true = يتطلب كلمة مرور الإدارة
+const REQUIRE_LOGIN = false;
+// بريد داخلي ثابت لا يراه المستخدم (أنشئه مرة واحدة في Firebase ← Authentication ← Users)
+const ADMIN_EMAIL = 'admin@nahj-girls.com';
 let au = null, auth = null, loginPrompted = false;
 const STUDENTS_COL = 'girls_students';
 const META_COL = 'girls_meta';
@@ -861,7 +862,7 @@ function errText(e){
   if(/unavailable|failed to fetch|network|import/i.test(c)) return 'تعذر الوصول إلى خوادم Firebase — تحقق من الإنترنت أو الحجب';
   if(/not-found|failed-precondition/i.test(c)) return 'قاعدة Firestore غير مُنشأة أو غير مفعّلة في المشروع';
   if(/login-required/.test(c)) return 'سجّل دخول الإدارة لتفعيل المزامنة';
-  if(/invalid-credential|wrong-password|user-not-found|invalid-email/i.test(c)) return 'البريد أو كلمة المرور غير صحيحة';
+  if(/invalid-credential|wrong-password|user-not-found|invalid-email/i.test(c)) return 'كلمة المرور غير صحيحة';
   if(/PASTE_/.test(JSON.stringify(firebaseConfig)) && /api-key|invalid|config/i.test(c)) return 'لم تُضبط إعدادات Firebase بعد';
   return c;
 }
@@ -1376,11 +1377,11 @@ if(REQUIRE_LOGIN) document.getElementById('loginBtn').style.display = '';
 document.getElementById('loginBtn').addEventListener('click', () => openLogin(true));
 document.getElementById('loginCancel').addEventListener('click', () => document.getElementById('loginOverlay').classList.remove('show'));
 document.getElementById('loginGo').addEventListener('click', async () => {
-  const email = document.getElementById('l_email').value.trim(), pass = document.getElementById('l_pass').value;
-  if(!email || !pass){ showToast('أدخل البريد وكلمة المرور'); return; }
+  const pass = document.getElementById('l_pass').value;
+  if(!pass){ showToast('أدخل كلمة المرور'); return; }
   try{
     await initFirebase();
-    await au.signInWithEmailAndPassword(auth, email, pass);
+    await au.signInWithEmailAndPassword(auth, ADMIN_EMAIL, pass);
     document.getElementById('loginOverlay').classList.remove('show');
     document.getElementById('l_pass').value = '';
     showToast('تم تسجيل الدخول');
