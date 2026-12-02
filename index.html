@@ -1,0 +1,1966 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ثانوية نهج البلاغة الأهلية للبنات — سجل القيود</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6B1D44">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="سجل القيود">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400..700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#6B1D44;
+    --ink-2:#8E2C5E;
+    --cream:#FFF5F8;
+    --cream-2:#FCE9F0;
+    --brass:#E0709A;
+    --brass-deep:#B03A68;
+    --line:#F1CFDC;
+    --text-soft:#8A6075;
+    --red:#C2334D;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Tajawal', sans-serif;
+    min-height:100vh;
+    padding-bottom:100px;
+  }
+
+  .hero{
+    background:linear-gradient(160deg, var(--ink) 0%, var(--ink-2) 100%);
+    padding:36px 20px 30px;
+    text-align:center;
+    position:relative;
+  }
+  .hero h1{
+    font-family:'Reem Kufi', sans-serif;
+    font-weight:700;
+    font-size:clamp(26px, 6vw, 34px);
+    color:var(--cream);
+    margin:0 0 6px;
+    line-height:1.3;
+  }
+  .hero .tagline{
+    font-size:14px;
+    color:var(--brass);
+    letter-spacing:.3px;
+    margin:0 0 16px;
+  }
+  .hero .rule{
+    width:64px; height:3px;
+    background:var(--brass);
+    margin:0 auto 16px;
+    border-radius:2px;
+  }
+  .hero .count-row{
+    display:flex; justify-content:center; align-items:center; gap:16px;
+    font-size:13px; color:#FFD6E6;
+  }
+  .hero .count-row b{ color:var(--cream); font-size:15px; }
+  .hero .sync-link{
+    color:var(--brass);
+    cursor:pointer;
+    text-decoration:underline;
+    text-underline-offset:3px;
+  }
+
+  .net-status{
+    display:none; margin-top:12px; font-size:12.5px; color:var(--brass);
+  }
+
+  .search-wrap{
+    max-width:640px;
+    margin:-22px auto 0;
+    padding:0 16px;
+    position:relative;
+    z-index:5;
+  }
+  .search-box{
+    display:flex;
+    align-items:center;
+    background:#FFFFFF;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:14px 16px;
+    box-shadow:0 8px 24px rgba(107,29,68,0.12);
+  }
+  .search-box svg{flex:0 0 auto; opacity:.5;}
+  .search-box input{
+    flex:1;
+    border:none;
+    outline:none;
+    background:transparent;
+    font-family:'Tajawal', sans-serif;
+    font-size:16px;
+    color:var(--ink);
+    padding:0 10px;
+    direction:rtl;
+  }
+  .search-box input::placeholder{color:#C79AAE;}
+  .mic-btn{
+    flex:0 0 auto; width:38px; height:38px; border-radius:50%;
+    border:none; background:rgba(224,112,154,0.14); color:var(--brass-deep);
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+    margin-inline-start:6px;
+  }
+  .mic-btn.listening{ background:var(--red); color:#fff; animation:micPulse 1.1s ease-in-out infinite; }
+  @keyframes micPulse{
+    0%{box-shadow:0 0 0 0 rgba(194,51,77,0.45);}
+    70%{box-shadow:0 0 0 12px rgba(194,51,77,0);}
+    100%{box-shadow:0 0 0 0 rgba(194,51,77,0);}
+  }
+
+  .results-meta{
+    max-width:640px;
+    margin:14px auto 0;
+    padding:0 20px;
+    font-size:13px;
+    color:var(--text-soft);
+  }
+
+  .results{
+    max-width:640px;
+    margin:8px auto 0;
+    padding:0 16px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .empty-state{
+    max-width:640px;
+    margin:56px auto;
+    padding:0 30px;
+    text-align:center;
+    color:var(--text-soft);
+  }
+  .empty-state .glyph{font-size:30px; margin-bottom:10px; opacity:.55;}
+  .empty-state p{margin:4px 0; font-size:14px; line-height:1.9;}
+
+  .card{
+    background:#FFFFFF;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:14px 16px;
+    transition:box-shadow .15s ease;
+  }
+  .card.open{box-shadow:inset 0 0 0 1.5px var(--brass);}
+  .card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+  }
+  .card-name{
+    font-size:16.5px;
+    font-weight:700;
+    color:var(--ink);
+    line-height:1.5;
+  }
+  .card-badges{display:flex; gap:6px; flex:0 0 auto;}
+  .badge{
+    font-size:12px;
+    font-weight:700;
+    border-radius:7px;
+    padding:4px 9px;
+    white-space:nowrap;
+    border:1px solid rgba(224,112,154,0.35);
+    background:rgba(224,112,154,0.09);
+    color:var(--brass-deep);
+  }
+  .badge.page{
+    border-color:rgba(107,29,68,0.18);
+    background:rgba(107,29,68,0.05);
+    color:var(--ink-2);
+  }
+
+  .card-actions{
+    margin-top:10px;
+    padding-top:10px;
+    border-top:1px dashed var(--line);
+    display:none;
+    gap:8px;
+  }
+  .card.open .card-actions{display:flex;}
+
+  .btn-mini{
+    flex:1;
+    text-align:center;
+    padding:9px 10px;
+    border-radius:9px;
+    font-size:13px;
+    font-weight:700;
+    border:1px solid var(--line);
+    background:#fff;
+    color:var(--ink);
+    cursor:pointer;
+    font-family:'Tajawal', sans-serif;
+  }
+  .btn-mini.edit{color:var(--brass-deep); border-color:rgba(224,112,154,0.4);}
+  .btn-mini.del{color:var(--red); border-color:rgba(194,51,77,0.35);}
+
+  .fab{
+    position:fixed;
+    bottom:22px;
+    left:50%;
+    transform:translateX(-50%);
+    background:var(--ink);
+    color:var(--cream);
+    border:none;
+    border-radius:999px;
+    padding:14px 26px;
+    font-family:'Tajawal', sans-serif;
+    font-size:15px;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    box-shadow:0 8px 22px rgba(107,29,68,0.35);
+    cursor:pointer;
+    z-index:40;
+  }
+  .fab:active{transform:translateX(-50%) scale(.97);}
+
+  .sheet-overlay{
+    position:fixed; inset:0;
+    background:rgba(107,29,68,0.5);
+    display:none;
+    z-index:50;
+    align-items:flex-end;
+    justify-content:center;
+  }
+  .sheet-overlay.show{display:flex;}
+  .sheet{
+    background:var(--cream);
+    width:100%;
+    max-width:640px;
+    max-height:88vh;
+    overflow-y:auto;
+    border-radius:18px 18px 0 0;
+    padding:18px 20px 24px;
+    border-top:3px solid var(--brass);
+    animation:slideUp .22s ease;
+  }
+  @keyframes slideUp{from{transform:translateY(24px);opacity:0;} to{transform:translateY(0);opacity:1;}}
+  .sheet-handle{
+    width:40px;height:4px;background:var(--line);
+    border-radius:2px; margin:0 auto 14px;
+  }
+  .sheet h2{
+    font-family:'Reem Kufi', sans-serif;
+    font-weight:700;
+    font-size:22px;
+    margin:0 0 16px;
+    color:var(--ink);
+  }
+  .field{margin-bottom:14px;}
+  .field label{
+    display:block;
+    font-size:13px;
+    font-weight:700;
+    color:var(--text-soft);
+    margin-bottom:5px;
+  }
+  .field input{
+    width:100%;
+    padding:11px 12px;
+    border:1.5px solid var(--line);
+    border-radius:9px;
+    font-family:'Tajawal', sans-serif;
+    font-size:15px;
+    background:#FFFFFF;
+    color:var(--ink);
+    direction:rtl;
+  }
+  .field input:focus{outline:none; border-color:var(--brass);}
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+
+  .sheet-actions{display:flex; gap:10px; margin-top:18px;}
+  .btn{
+    flex:1;
+    padding:13px;
+    border-radius:10px;
+    font-family:'Tajawal', sans-serif;
+    font-size:15px;
+    font-weight:700;
+    border:none;
+    cursor:pointer;
+  }
+  .btn.primary{background:var(--ink); color:var(--cream);}
+  .btn.secondary{background:transparent; color:var(--text-soft); border:1.5px solid var(--line);}
+
+  .toast{
+    position:fixed;
+    bottom:96px;
+    left:50%;
+    transform:translateX(-50%) translateY(10px);
+    background:var(--ink);
+    color:var(--cream);
+    padding:10px 18px;
+    border-radius:9px;
+    font-size:13.5px;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;
+    z-index:60;
+    white-space:normal;
+    max-width:90vw;
+    text-align:center;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  .icon-btn{
+    border:1px solid rgba(224,112,154,0.4); background:#fff; color:var(--brass-deep);
+    border-radius:8px; width:30px; height:28px; font-size:15px; cursor:pointer; line-height:1;
+    font-family:'Tajawal', sans-serif;
+  }
+  .btn-add{
+    margin-top:14px; background:var(--ink); color:var(--cream); border:none;
+    border-radius:10px; padding:12px 22px; font-family:'Tajawal', sans-serif;
+    font-size:15px; font-weight:700; cursor:pointer;
+  }
+  .add-hint{ text-align:center; font-size:13.5px; color:var(--text-soft); padding:16px 0 100px; }
+  .add-link{ color:var(--brass-deep); text-decoration:underline; text-underline-offset:3px; font-weight:700; cursor:pointer; }
+  .imp-row{ display:flex; justify-content:space-between; gap:10px; padding:9px 0; border-bottom:1px dashed var(--line); font-size:14px; }
+  .imp-row b{ color:var(--ink); }
+  .imp-note{ font-size:12.5px; color:var(--text-soft); line-height:1.9; margin-top:10px; }
+  .imp-check{ display:flex; gap:8px; align-items:center; margin-top:12px; font-size:14px; font-weight:700; color:var(--ink); }
+  .imp-check input{ width:18px; height:18px; }
+
+  .loading{
+    text-align:center;
+    padding:60px 20px;
+    color:var(--text-soft);
+    font-size:14px;
+  }
+
+  /* ===== تصميم ثلاثي الأبعاد ===== */
+  :root{ --edge:#EBC0D1; --edge-deep:#DDA3BA; --green-edge:#3F0F27; --brass-edge:#9A2F5A; }
+  body{
+    background:
+      radial-gradient(900px 420px at 50% -80px, #FADCE8 0%, transparent 70%),
+      var(--cream);
+  }
+  .hero{
+    background:
+      radial-gradient(110% 80% at 15% 0%, #C45C8C 0%, transparent 55%),
+      linear-gradient(160deg, var(--ink) 0%, var(--ink-2) 100%);
+    padding:38px 20px 50px;
+    border-radius:0 0 34px 34px;
+    box-shadow:0 7px 0 #3F0F27, 0 24px 34px -12px rgba(63,15,39,.55);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:repeating-linear-gradient(45deg, rgba(224,112,154,.08) 0 2px, transparent 2px 16px);
+  }
+  .hero > *{ position:relative; }
+  .hero h1{
+    color:#FFF5F8;
+    text-shadow:0 1px 0 #FFE3EE, 0 2px 0 #F08CB0, 0 3px 0 #E0709A, 0 4px 0 #B03A68,
+                0 5px 0 #9A2F5A, 0 6px 0 #6E1F42, 0 14px 18px rgba(0,0,0,.45);
+    transform:perspective(520px) rotateX(10deg);
+    transform-origin:50% 100%;
+  }
+  .hero .tagline{ text-shadow:0 2px 0 rgba(0,0,0,.35); }
+  .hero .rule{
+    height:6px; border-radius:4px;
+    background:linear-gradient(#F7A3C2,#B03A68);
+    box-shadow:0 3px 0 #6E1F42, 0 6px 8px rgba(0,0,0,.35);
+  }
+  .hero .count-row{ flex-wrap:wrap; gap:12px; }
+  .hero .count-row > span:first-child{
+    background:rgba(0,0,0,.28);
+    padding:8px 16px; border-radius:14px;
+    box-shadow:inset 0 3px 7px rgba(0,0,0,.5), 0 1px 0 rgba(255,255,255,.14);
+  }
+  .hero .sync-link{
+    display:inline-block;
+    padding:8px 16px; border-radius:999px;
+    background:linear-gradient(#FFC2D9,#E0709A);
+    color:#4A0F2A; font-weight:700; text-decoration:none;
+    box-shadow:0 4px 0 var(--brass-edge), 0 10px 14px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.55);
+    transition:transform .1s ease, box-shadow .1s ease;
+    user-select:none;
+  }
+  .hero .sync-link:active{
+    transform:translateY(3px);
+    box-shadow:0 1px 0 var(--brass-edge), 0 3px 5px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.4);
+  }
+
+  .search-wrap{ margin-top:-26px; }
+  .search-box{
+    border-radius:20px;
+    background:linear-gradient(#FFFFFF,#FFFBFD);
+    border:1px solid var(--edge);
+    box-shadow:0 6px 0 var(--edge), 0 20px 28px -10px rgba(107,29,68,.32), inset 0 2px 4px rgba(107,29,68,.07);
+  }
+  .mic-btn{
+    width:42px; height:42px;
+    background:linear-gradient(#FFC2D9,#E0709A);
+    color:#4A0F2A;
+    box-shadow:0 4px 0 var(--brass-edge), inset 0 1px 0 rgba(255,255,255,.55);
+    transition:transform .1s ease, box-shadow .1s ease;
+  }
+  .mic-btn:active{ transform:translateY(3px); box-shadow:0 1px 0 var(--brass-edge); }
+  .mic-btn.listening{ background:linear-gradient(#E0607A,var(--red)); color:#fff; box-shadow:0 4px 0 #7A1530; }
+  #reviewBtn{
+    border-radius:16px !important;
+    box-shadow:0 4px 0 rgba(224,112,154,.5), 0 10px 16px -8px rgba(224,112,154,.5) !important;
+  }
+
+  .results{ gap:14px; padding-bottom:6px; }
+  .card{
+    border-radius:18px;
+    background:linear-gradient(180deg,#FFFFFF 0%,#FFF3F7 100%);
+    border:1px solid var(--edge);
+    box-shadow:0 5px 0 var(--edge), 0 14px 22px -10px rgba(107,29,68,.3), inset 0 1px 0 #fff;
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .card:active{
+    transform:translateY(3px);
+    box-shadow:0 2px 0 var(--edge), 0 6px 10px -6px rgba(107,29,68,.3), inset 0 1px 0 #fff;
+  }
+  .card.open{
+    border-color:var(--brass);
+    box-shadow:0 5px 0 var(--brass-deep), 0 16px 24px -10px rgba(224,112,154,.5), inset 0 1px 0 #fff;
+  }
+  .badge{
+    border-radius:11px;
+    background:linear-gradient(#FFE4EE,#FFC9DC);
+    border-color:rgba(176,58,104,.45);
+    box-shadow:0 2px 0 rgba(176,58,104,.4), inset 0 1px 0 rgba(255,255,255,.7);
+  }
+  .badge.page{
+    background:linear-gradient(#F6E6F3,#E9D0EA);
+    border-color:rgba(107,29,68,.28);
+    box-shadow:0 2px 0 rgba(107,29,68,.28), inset 0 1px 0 rgba(255,255,255,.7);
+  }
+  .icon-btn{
+    border-radius:10px; width:32px; height:30px;
+    background:linear-gradient(#fff,#FFE8F0);
+    box-shadow:0 3px 0 rgba(176,58,104,.45);
+    transition:transform .1s ease, box-shadow .1s ease;
+  }
+  .icon-btn:active{ transform:translateY(2px); box-shadow:0 1px 0 rgba(176,58,104,.45); }
+  .btn-mini{
+    border-radius:12px;
+    background:linear-gradient(#fff,#FFF0F5);
+    box-shadow:0 3px 0 var(--edge);
+    transition:transform .1s ease, box-shadow .1s ease;
+  }
+  .btn-mini.del{ box-shadow:0 3px 0 rgba(194,51,77,.35); }
+  .btn-mini:active{ transform:translateY(2px); box-shadow:0 1px 0 var(--edge); }
+
+  .fab{
+    background:linear-gradient(#B5457A,#6B1D44);
+    border:1px solid #C9669A;
+    box-shadow:0 6px 0 var(--green-edge), 0 18px 26px rgba(63,15,39,.4), inset 0 1px 0 rgba(255,255,255,.18);
+    transition:transform .1s ease, box-shadow .1s ease;
+  }
+  .fab:active{
+    transform:translateX(-50%) translateY(4px);
+    box-shadow:0 2px 0 var(--green-edge), 0 6px 10px rgba(63,15,39,.4);
+  }
+
+  .sheet{
+    border-radius:28px 28px 0 0;
+    background:linear-gradient(#FFFBFD,#FFF5F8);
+    border-top:4px solid var(--brass);
+    box-shadow:0 -14px 44px rgba(63,15,39,.4);
+  }
+  .sheet-handle{ height:5px; width:46px; background:var(--edge-deep); }
+  .field input{
+    border-radius:13px;
+    border-color:var(--edge);
+    box-shadow:inset 0 3px 6px rgba(107,29,68,.10);
+    background:linear-gradient(#FFFFFF,#FFFAFC);
+  }
+  .field input:focus{ box-shadow:inset 0 3px 6px rgba(107,29,68,.10), 0 0 0 3px rgba(224,112,154,.28); }
+  .btn{ border-radius:14px; transition:transform .1s ease, box-shadow .1s ease; }
+  .btn.primary{
+    background:linear-gradient(#B5457A,#6B1D44);
+    box-shadow:0 5px 0 var(--green-edge), inset 0 1px 0 rgba(255,255,255,.18);
+  }
+  .btn.secondary{
+    background:linear-gradient(#fff,#FFF0F5);
+    border:1.5px solid var(--edge);
+    box-shadow:0 5px 0 var(--edge);
+  }
+  .btn.primary:active, .btn.secondary:active{ transform:translateY(4px); box-shadow:0 1px 0 var(--green-edge); }
+  .btn-add{
+    border-radius:14px;
+    background:linear-gradient(#B5457A,#6B1D44);
+    box-shadow:0 5px 0 var(--green-edge);
+    transition:transform .1s ease, box-shadow .1s ease;
+  }
+  .btn-add:active{ transform:translateY(4px); box-shadow:0 1px 0 var(--green-edge); }
+  .empty-state .glyph{ font-size:44px; opacity:1; filter:drop-shadow(0 6px 4px rgba(107,29,68,.25)); }
+  .toast{ border-radius:14px; box-shadow:0 4px 0 var(--green-edge), 0 14px 22px rgba(63,15,39,.35); }
+
+  /* ===== نافذة المكررات ===== */
+  .seg{
+    display:grid; grid-template-columns:1fr 1fr; gap:8px;
+    padding:6px; margin-bottom:14px;
+    background:#F8D7E4; border-radius:18px;
+    box-shadow:inset 0 3px 7px rgba(107,29,68,.2);
+  }
+  .seg button{
+    border:none; border-radius:13px; padding:11px 6px;
+    font-family:'Tajawal', sans-serif; font-weight:700; font-size:14px;
+    background:transparent; color:var(--text-soft); cursor:pointer;
+  }
+  .seg button.active{
+    background:linear-gradient(#fff,#FFF5F8); color:var(--ink);
+    box-shadow:0 3px 0 var(--edge), 0 8px 12px -4px rgba(107,29,68,.2);
+  }
+  .dup-summary{ font-size:13px; color:var(--text-soft); margin:0 2px 12px; line-height:1.8; }
+  .dup-group{
+    background:#fff; border:1px solid var(--edge); border-radius:16px;
+    box-shadow:0 5px 0 var(--edge), 0 12px 18px -10px rgba(107,29,68,.3);
+    margin-bottom:16px; overflow:hidden;
+  }
+  .dup-head{
+    display:flex; justify-content:space-between; align-items:center; gap:8px;
+    padding:11px 14px;
+    background:linear-gradient(#A8386B,#6B1D44); color:var(--cream);
+    font-weight:700; font-size:14.5px; line-height:1.5;
+  }
+  .dup-head .badge{ flex:0 0 auto; background:linear-gradient(#FFC2D9,#E0709A); color:#4A0F2A; border-color:#B03A68; }
+  .dup-item{
+    display:flex; justify-content:space-between; align-items:center; gap:8px;
+    padding:10px 14px; border-top:1px dashed var(--line); font-size:14px; line-height:1.6;
+  }
+  .dup-item .btn-mini{ flex:0 0 auto; padding:6px 12px; }
+  .dup-actions{ display:flex; gap:6px; }
+  .dup-same{ font-size:12px; color:var(--red); font-weight:700; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; animation:none !important; }
+  }
+
+  /* ===== تصدير PDF ===== */
+  #printRoot{ display:none; }
+  .pdf-note{ font-size:12.5px; color:var(--text-soft); line-height:1.9; margin:0 0 12px; }
+  .pdf-list{ max-height:42vh; overflow-y:auto; padding:4px 2px 8px; }
+  .pdf-row{
+    display:flex; align-items:center; gap:10px;
+    padding:10px 12px; margin-bottom:8px;
+    background:#fff; border:1px solid var(--edge); border-radius:13px;
+    box-shadow:0 3px 0 var(--edge); font-size:14.5px; font-weight:700; cursor:pointer;
+  }
+  .pdf-row input{ width:19px; height:19px; accent-color:var(--ink-2); }
+  .pdf-row .pdf-cnt{ margin-inline-start:auto; font-size:12.5px; color:var(--brass-deep); }
+  .pdf-row.all{ background:linear-gradient(#FFC2D9,#F5A9C5); border-color:#E0709A; box-shadow:0 3px 0 var(--brass-edge); }
+
+  @media print{
+    @page{ size:A4; margin:14mm 12mm; }
+    html, body{ background:#fff !important; padding:0 !important; min-height:0 !important; }
+    body > *:not(#printRoot){ display:none !important; }
+    #printRoot{ display:block !important; color:#000; font-family:'Tajawal', sans-serif; direction:rtl; }
+    #printRoot *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .pr-cover{ page-break-after:always; text-align:center; padding-top:10mm; }
+    .pr-cover h1{ font-family:'Reem Kufi','Tajawal',sans-serif; font-size:26pt; margin:0 0 4mm; color:#6B1D44; }
+    .pr-cover h2{ font-size:16pt; margin:0 0 3mm; color:#B03A68; }
+    .pr-date{ font-size:10pt; color:#555; margin-bottom:8mm; }
+    .pr-sum{ width:70%; margin:0 auto; border-collapse:collapse; font-size:12pt; }
+    .pr-sum th{ background:#6B1D44; color:#fff; padding:6px 10px; }
+    .pr-sum td{ padding:5px 10px; border-bottom:1px solid #bbb; }
+    .pr-sum tr.tot td{ font-weight:700; border-top:2px solid #6B1D44; }
+    .pr-sec{ page-break-before:always; }
+    .pr-sec:first-child{ page-break-before:auto; }
+    .pr-sec h2{
+      display:flex; justify-content:space-between; align-items:center;
+      font-family:'Reem Kufi','Tajawal',sans-serif; font-size:17pt; margin:0 0 5mm;
+      padding:3mm 5mm; background:#6B1D44; color:#FFF5F8; border-radius:3mm;
+    }
+    .pr-sec h2 small{ font-family:'Tajawal',sans-serif; font-size:10.5pt; color:#F5A9C5; }
+    .pr-list{ column-count:2; column-gap:10mm; column-rule:1px solid #ccc; }
+    .pr-row{
+      display:flex; gap:6px; align-items:baseline;
+      padding:2.2mm 0; border-bottom:1px dotted #999;
+      break-inside:avoid; font-size:11pt; line-height:1.5;
+    }
+    .pr-n{ flex:0 0 8mm; color:#777; font-size:9.5pt; }
+    .pr-name{ flex:1; font-weight:500; }
+    .pr-pg{ flex:0 0 auto; color:#B03A68; font-weight:700; font-size:10pt; }
+  }
+
+  @media print{
+    .pr-letter{
+      display:flex; justify-content:space-between; align-items:center;
+      font-family:'Reem Kufi','Tajawal',sans-serif; font-size:15pt;
+      margin:6mm 0 2mm; padding:1.5mm 4mm;
+      background:#F5A9C5; color:#4A0F2A; border-radius:2mm;
+      break-after:avoid; page-break-after:avoid;
+    }
+    .pr-letter small{ font-family:'Tajawal',sans-serif; font-size:10pt; }
+    .pr-alpha .pr-list{ margin-bottom:2mm; }
+  }
+
+  /* تكبير الخط في التصدير (الوضعين) */
+  @media print{
+    .pr-cover h1{ font-size:30pt; }
+    .pr-cover h2{ font-size:20pt; }
+    .pr-date{ font-size:12pt; }
+    .pr-sum{ font-size:15pt; }
+    .pr-sum th, .pr-sum td{ padding:7px 12px; }
+    .pr-sec h2{ font-size:21pt; padding:3.5mm 5mm; }
+    .pr-sec h2 small{ font-size:13pt; }
+    .pr-letter{ font-size:19pt; }
+    .pr-letter small{ font-size:12.5pt; }
+    .pr-row{ font-size:14.5pt; line-height:1.45; padding:2.6mm 0; gap:8px; }
+    .pr-n{ flex:0 0 11mm; font-size:12.5pt; color:#444; }
+    .pr-name{ font-weight:700; }
+    .pr-pg{ font-size:13pt; white-space:nowrap; }
+  }
+
+  @media print{
+    .pr-divider{
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      height:236mm; border:2.5mm double #E0709A; border-radius:6mm;
+      break-before:page; page-break-before:always;
+      break-after:page; page-break-after:always;
+    }
+    .pr-divider .big{
+      font-family:'Reem Kufi','Tajawal',sans-serif; font-size:220pt; line-height:1.1; color:#6B1D44;
+      text-shadow:0 1px 0 #FFE3EE, 0 2px 0 #F08CB0, 0 3px 0 #E0709A, 0 4px 0 #B03A68, 0 5px 0 #9A2F5A;
+    }
+    .pr-divider small{ font-size:24pt; color:#B03A68; font-family:'Tajawal',sans-serif; margin-top:6mm; }
+    .pr-blank{ min-height:13mm; align-items:flex-end; border-bottom:1px solid #777; }
+    .pr-blank .pr-pg{ color:#888; font-weight:400; }
+  }
+
+  /* ===== جدول الدليل الأبجدي ===== */
+  @media print{
+    @page{ @bottom-center{ content:counter(page); font-family:'Tajawal',sans-serif; font-size:10pt; color:#666; } }
+    .pr-tbl{ width:100%; border-collapse:collapse; table-layout:fixed; margin:0 0 8mm; }
+    .pr-tbl thead{ display:table-header-group; }
+    .pr-tbl tr{ break-inside:avoid; page-break-inside:avoid; }
+    .pr-tbl .tl th{
+      background:#F5A9C5; color:#4A0F2A; padding:2.5mm 4mm; text-align:right;
+      font-family:'Reem Kufi','Tajawal',sans-serif; font-size:18pt; font-weight:700; border:1px solid #E0709A;
+    }
+    .pr-tbl .tlw{ display:flex; justify-content:space-between; align-items:center; }
+    .pr-tbl .tlw small{ font-family:'Tajawal',sans-serif; font-size:12pt; font-weight:500; }
+    .pr-tbl .tc th{
+      background:#6B1D44; color:#fff; padding:2mm; font-size:12.5pt; font-weight:700;
+      border:1px solid #6B1D44; text-align:center;
+    }
+    .pr-tbl .tc th:nth-child(2){ text-align:right; padding-right:3mm; }
+    .pr-tbl td{ border:1px solid #9C9C9C; padding:2.2mm 3mm; font-size:14pt; line-height:1.4; vertical-align:middle; }
+    .pr-tbl td.c{ text-align:center; font-weight:500; }
+    .pr-tbl td.nm{ text-align:right; font-weight:700; }
+    .pr-tbl tr.alt td{ background:#FFF0F5; }
+    .pr-tbl tr.pr-blank{ border-bottom:none; min-height:0; }
+    .pr-tbl tr.pr-blank td{ height:11.5mm; background:#fff; }
+  }
+  #pdfOverlay .seg{ display:none; }
+  .hero::after{ content:'✿ ❀ ✿'; position:absolute; top:10px; inset-inline:0; text-align:center; color:rgba(255,255,255,.35); font-size:15px; letter-spacing:10px; pointer-events:none; }
+  .glyph, .hero .tagline{ }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>ثانوية نهج البلاغة الأهلية للبنات</h1>
+  <div class="tagline">سجل القيود</div>
+  <div class="rule"></div>
+  <div class="count-row">
+    <span>عدد القيود: <b id="totalCount">—</b></span>
+    <span class="sync-link" onclick="window.refreshFromServer && window.refreshFromServer()">تحديث</span>
+    <span class="sync-link" id="loginBtn" style="display:none">تسجيل الدخول</span>
+    <span class="sync-link" id="importBtn">استيراد Excel</span>
+    <span class="sync-link" id="dupBtn">المكررات</span>
+    <span class="sync-link" id="pdfBtn">تصدير PDF</span>
+    <span class="sync-link" id="installBtn" style="display:none">تثبيت التطبيق</span>
+    <input type="file" id="importFile" accept=".xlsx,.xls,.csv" style="display:none">
+  </div>
+  <div class="net-status" id="netStatus"></div>
+</div>
+
+<div class="search-wrap">
+  <div class="search-box">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B1D44" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+    <input type="text" id="searchInput" placeholder="ابحث باسم الطالبة…" autocomplete="off">
+    <button type="button" class="mic-btn" id="micBtn" aria-label="بحث صوتي" title="بحث صوتي">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:1"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><line x1="12" y1="18" x2="12" y2="22"></line></svg>
+    </button>
+  </div>
+  <div id="reviewBtn" style="display:none; margin-top:10px; background:#FFEAF2; border:1px solid rgba(224,112,154,0.45); border-radius:10px; padding:10px 14px; font-size:13.5px; color:var(--brass-deep); font-weight:700; cursor:pointer; text-align:center;">
+    ⚠️ عرض السجلات التي تحتاج مراجعة (<span id="reviewCount">0</span>)
+  </div>
+</div>
+
+<div class="results-meta" id="resultsMeta"></div>
+<div class="results" id="results"></div>
+
+<button class="fab" id="addBtn">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+  إضافة قيد جديد
+</button>
+
+<div class="sheet-overlay" id="importOverlay">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <h2>استيراد من Excel</h2>
+    <div id="importBody"></div>
+    <div class="sheet-actions">
+      <button class="btn secondary" id="importCancel">إلغاء</button>
+      <button class="btn primary" id="importConfirm">دمج مع السجل</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-overlay" id="pdfOverlay">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <h2>تصدير فهرس PDF</h2>
+    <div class="seg">
+      <button type="button" id="pdfModeQaid" class="active">حسب القيد</button>
+      <button type="button" id="pdfModeAlpha">دليل أبجدي شامل</button>
+    </div>
+    <p class="pdf-note" id="pdfNote">يُنشأ دليل مرتب: كل قيد في صفحات مستقلة، وأسماء طلابه بالترتيب الأبجدي مع رقم الصفحة. اختر القيود ثم اضغط «إنشاء PDF» واختر «حفظ كـ PDF» من نافذة الطباعة.</p>
+    <div class="pdf-list" id="pdfList"></div>
+    <label class="imp-check"><input type="checkbox" id="pdfSummary" checked> إضافة صفحة فهرس ملخّص في البداية</label>
+    <div id="pdfAlphaOpts" style="display:none">
+      <label class="imp-check"><input type="checkbox" id="pdfDivider" checked> صفحة مستقلة لكل حرف (الحرف وحده) ثم تبدأ أسماؤه</label>
+      <div class="field">
+        <label for="pdfBlankCount">عدد الحقول الفارغة بعد أسماء كل حرف</label>
+        <input type="number" id="pdfBlankCount" min="0" max="200" value="0" inputmode="numeric">
+      </div>
+    </div>
+    <div class="sheet-actions">
+      <button class="btn secondary" id="pdfCancel">إلغاء</button>
+      <button class="btn primary" id="pdfGo">إنشاء PDF</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-overlay" id="dupOverlay">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <h2>استخراج المكررات</h2>
+    <div class="seg">
+      <button type="button" id="dupTabName" class="active">بالاسم</button>
+      <button type="button" id="dupTabQp">بالقيد</button>
+    </div>
+    <div id="dupBody"></div>
+    <div class="sheet-actions">
+      <button class="btn secondary" id="dupClose">إغلاق</button>
+      <button class="btn primary" id="dupExport">تصدير (CSV)</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-overlay" id="sheetOverlay">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <h2 id="sheetTitle">إضافة قيد جديد</h2>
+    <div class="field">
+      <label>اسم الطالبة *</label>
+      <input type="text" id="f_name" placeholder="الاسم الرباعي">
+    </div>
+    <div class="field">
+      <label>رقم القيد</label>
+      <input type="text" id="f_qaid" placeholder="مثال: 143/1" inputmode="text" dir="ltr" style="text-align:right">
+    </div>
+    <div class="sheet-actions">
+      <button class="btn secondary" id="cancelBtn">إلغاء</button>
+      <button class="btn primary" id="saveBtn">حفظ القيد</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-overlay" id="loginOverlay">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <h2>تسجيل دخول الإدارة</h2>
+    <div class="imp-note" style="margin:0 0 12px">يلزم الدخول لمزامنة السجل مع قاعدة البيانات. البحث والعرض يعملان دونه.</div>
+    <div class="field"><label>البريد الإلكتروني</label><input type="email" id="l_email" dir="ltr" autocomplete="username" style="text-align:right"></div>
+    <div class="field"><label>كلمة المرور</label><input type="password" id="l_pass" dir="ltr" autocomplete="current-password" style="text-align:right"></div>
+    <div class="sheet-actions">
+      <button class="btn secondary" id="loginCancel">لاحقاً</button>
+      <button class="btn primary" id="loginGo">دخول</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="printRoot"></div>
+
+<script>
+window.__lastErr = '';
+window.addEventListener('beforeinstallprompt', function(e){
+  e.preventDefault();
+  window.__deferredInstall = e;
+  window.dispatchEvent(new Event('installready'));
+});
+window.addEventListener('error', function(e){
+  window.__lastErr = (e.message || '') + (e.lineno ? ' (سطر ' + e.lineno + ')' : '');
+  var n = document.getElementById('netStatus');
+  if(n){ n.style.display='block'; n.textContent = 'خطأ في الصفحة: ' + window.__lastErr; }
+});
+// إن لم يبدأ تشغيل التطبيق خلال 4 ثوانٍ: شريط إصلاح يمسح النسخ المحفوظة (Service Worker) ويعيد التحميل
+setTimeout(function(){
+  if(window.__appReady) return;
+  var d = document.createElement('div');
+  d.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;background:#C2334D;color:#fff;padding:12px 14px;text-align:center;font:14px Tajawal,sans-serif;line-height:1.8;box-shadow:0 4px 0 #7A1530';
+  d.innerHTML = 'الصفحة لم تعمل بشكل صحيح' + (window.__lastErr ? '<br><small>' + window.__lastErr + '</small>' : '') +
+    '<br><button id="fixBtn" style="margin-top:6px;padding:8px 18px;border:none;border-radius:10px;background:#FFC2D9;color:#4A0F2A;font:700 14px Tajawal,sans-serif">إصلاح وإعادة التحميل</button>';
+  document.body.appendChild(d);
+  document.getElementById('fixBtn').onclick = function(){
+    var jobs = [];
+    if(navigator.serviceWorker && navigator.serviceWorker.getRegistrations)
+      jobs.push(navigator.serviceWorker.getRegistrations().then(function(r){ return Promise.all(r.map(function(x){ return x.unregister(); })); }));
+    if(window.caches)
+      jobs.push(caches.keys().then(function(k){ return Promise.all(k.map(function(n){ return caches.delete(n); })); }));
+    Promise.all(jobs).catch(function(){}).then(function(){ location.reload(); });
+  };
+}, 4000);
+</script>
+<script type="module">
+// === ضع هنا إعدادات مشروع Firebase الجديد (انظر ملف README-الربط.md) ===
+const firebaseConfig = {
+  apiKey: "PASTE_API_KEY",
+  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
+  projectId: "PASTE_PROJECT_ID",
+  storageBucket: "PASTE_PROJECT_ID.firebasestorage.app",
+  messagingSenderId: "PASTE_SENDER_ID",
+  appId: "PASTE_APP_ID"
+};
+// true = المزامنة تتطلب تسجيل دخول الإدارة (موصى به لحماية بيانات الطالبات)
+const REQUIRE_LOGIN = true;
+let au = null, auth = null, loginPrompted = false;
+const STUDENTS_COL = 'girls_students';
+const META_COL = 'girls_meta';
+const CACHE_KEY = 'nahj_girls_cache_v1';
+const QUEUE_KEY = 'nahj_girls_pending_v1';
+const SYNC_KEY = 'nahj_girls_sync_v1';
+const SYNC_MAX_AGE = 6 * 60 * 60 * 1000; // لا يُعاد التنزيل الكامل إلا بعد 6 ساعات (أو بزر تحديث)
+
+let students = null;
+let editingId = null;
+let fs = null, db = null;
+let syncing = false;
+let lastSyncError = '';
+function errText(e){
+  const c = (e && (e.code || e.message)) || String(e || '');
+  if(/permission-denied/i.test(c)) return 'قواعد Firestore ترفض الوصول (permission-denied) — عدّل Rules في Firebase';
+  if(/timeout/i.test(c)) return 'انتهت مهلة الاتصال بالخادم';
+  if(/unavailable|failed to fetch|network|import/i.test(c)) return 'تعذر الوصول إلى خوادم Firebase — تحقق من الإنترنت أو الحجب';
+  if(/not-found|failed-precondition/i.test(c)) return 'قاعدة Firestore غير مُنشأة أو غير مفعّلة في المشروع';
+  if(/login-required/.test(c)) return 'سجّل دخول الإدارة لتفعيل المزامنة';
+  if(/invalid-credential|wrong-password|user-not-found|invalid-email/i.test(c)) return 'البريد أو كلمة المرور غير صحيحة';
+  if(/PASTE_/.test(JSON.stringify(firebaseConfig)) && /api-key|invalid|config/i.test(c)) return 'لم تُضبط إعدادات Firebase بعد';
+  return c;
+}
+
+// تحميل Firebase عند الحاجة فقط — فشله (بدون إنترنت) لا يوقف التطبيق
+async function initFirebase(){
+  if(fs) return fs;
+  const [appMod, fsMod, authMod] = await Promise.all([
+    import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+    import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js"),
+    REQUIRE_LOGIN ? import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js") : Promise.resolve(null)
+  ]);
+  const fbApp = appMod.initializeApp(firebaseConfig);
+  db = fsMod.getFirestore(fbApp);
+  if(authMod){ au = authMod; auth = authMod.getAuth(fbApp); }
+  fs = fsMod;
+  return fs;
+}
+
+const SEED_DATA = [{"id": 1, "name": "ام البنين محمد سلمان", "qaid": "1/5", "page": "", "review": false}, {"id": 2, "name": "اية علي اسعد", "qaid": "10/1", "page": "", "review": false}, {"id": 3, "name": "ابتهال كاظم عبد الحسن", "qaid": "22/1", "page": "", "review": false}, {"id": 4, "name": "ايات نمير عبد الاله", "qaid": "59/1", "page": "", "review": false}, {"id": 5, "name": "ايات كاظم عبد الحسن", "qaid": "87/1", "page": "", "review": false}, {"id": 6, "name": "ام البنين جبار لعيبي", "qaid": "88/1", "page": "", "review": false}, {"id": 7, "name": "ايات جعفر رمضان", "qaid": "114/1", "page": "", "review": false}, {"id": 8, "name": "اديان حيدر عبد النبي", "qaid": "122/1", "page": "", "review": false}, {"id": 9, "name": "اية حسين علي حسن", "qaid": "131/1", "page": "", "review": false}, {"id": 10, "name": "ام البنين محمد عبد الزهرة", "qaid": "143/1", "page": "", "review": false}, {"id": 11, "name": "اية محمد عبد الزهرة", "qaid": "178/1", "page": "", "review": false}, {"id": 12, "name": "ايلاف احسان فالح رحيم", "qaid": "180/1", "page": "", "review": false}, {"id": 13, "name": "اية علاء كاظم", "qaid": "187/1", "page": "", "review": false}, {"id": 14, "name": "انوار حيدر حاجم", "qaid": "190/1", "page": "", "review": false}, {"id": 15, "name": "ابرار احمد مجيد فاضل", "qaid": "195/1", "page": "", "review": false}, {"id": 16, "name": "ام الفضل علي حبيب", "qaid": "198/1", "page": "", "review": false}, {"id": 17, "name": "اية علي مدين", "qaid": "201/1", "page": "", "review": false}, {"id": 18, "name": "اديان جمال محمد ناجي", "qaid": "203/1", "page": "", "review": false}, {"id": 19, "name": "افنان احمد عبد الستار", "qaid": "229/1", "page": "", "review": false}, {"id": 20, "name": "اسراء حسين سلمان", "qaid": "243/1", "page": "", "review": false}, {"id": 21, "name": "امنة اسعد يابر", "qaid": "204/1", "page": "", "review": false}, {"id": 22, "name": "ام البنين محمد حبيب", "qaid": "272/1", "page": "", "review": false}, {"id": 23, "name": "اسيل احمد عبد الحسن", "qaid": "303/1", "page": "", "review": false}, {"id": 24, "name": "اية كمال كاظم", "qaid": "364/1", "page": "", "review": false}, {"id": 25, "name": "بنين موفق عبد الامير", "qaid": "12/1", "page": "", "review": false}, {"id": 26, "name": "بنين علاء لطيف", "qaid": "16/1", "page": "", "review": false}, {"id": 27, "name": "بنين مالك عزيز", "qaid": "17/1", "page": "", "review": false}, {"id": 28, "name": "بنين فاضل ابراهيم", "qaid": "70/1", "page": "", "review": false}, {"id": 29, "name": "بنين حيدر احمد", "qaid": "99/1", "page": "", "review": false}, {"id": 30, "name": "بنين سالم عباس", "qaid": "102/1", "page": "", "review": false}, {"id": 31, "name": "بنين محمد عيدان", "qaid": "106/1", "page": "", "review": false}, {"id": 32, "name": "بتول ليث حبيب", "qaid": "134/1", "page": "", "review": false}, {"id": 33, "name": "بنين محمد نعيم", "qaid": "142/1", "page": "", "review": false}, {"id": 34, "name": "بنين حيدر حسن", "qaid": "208/1", "page": "", "review": false}, {"id": 35, "name": "بنين عادل خلف", "qaid": "225/1", "page": "", "review": false}, {"id": 36, "name": "بان علي فاضل", "qaid": "260/1", "page": "", "review": false}, {"id": 37, "name": "بتول فاروق زعلان", "qaid": "263/1", "page": "", "review": false}, {"id": 38, "name": "بنين طالب حبيب", "qaid": "267/1", "page": "", "review": false}, {"id": 39, "name": "بنين محمد عبد الكريم", "qaid": "295/1", "page": "", "review": false}, {"id": 40, "name": "بنين محمد كريم", "qaid": "320/1", "page": "", "review": false}, {"id": 41, "name": "بتول جعفر عقيل", "qaid": "327/1", "page": "", "review": false}, {"id": 42, "name": "بنين مازن شاكر", "qaid": "358/1", "page": "", "review": false}, {"id": 43, "name": "تبارك سهيل محمد", "qaid": "32/1", "page": "", "review": false}, {"id": 44, "name": "تقى هيثم طالب", "qaid": "63/1", "page": "", "review": false}, {"id": 45, "name": "تبارك تيسير سعدون", "qaid": "135/1", "page": "", "review": false}, {"id": 46, "name": "تبارك مؤيد صالح", "qaid": "181/1", "page": "", "review": false}, {"id": 47, "name": "جمانة رائد احمد", "qaid": "136/1", "page": "", "review": false}, {"id": 48, "name": "جنان حسين جابر", "qaid": "45/1", "page": "", "review": false}, {"id": 49, "name": "جنات توفيق حميد", "qaid": "290/1", "page": "", "review": false}, {"id": 50, "name": "حوراء دريد حسن", "qaid": "139/1", "page": "", "review": false}, {"id": 51, "name": "حوراء عادل موحان", "qaid": "182/1", "page": "", "review": false}, {"id": 52, "name": "حوراء عماد شلش", "qaid": "147/1", "page": "", "review": false}, {"id": 53, "name": "حوراء نصر جواد", "qaid": "124/1", "page": "", "review": false}, {"id": 54, "name": "حوراء رائد احمد", "qaid": "237/1", "page": "", "review": false}, {"id": 55, "name": "حوراء عادل موحان", "qaid": "182/1", "page": "", "review": false}, {"id": 56, "name": "حوراء رائد احمد", "qaid": "237/1", "page": "", "review": false}, {"id": 57, "name": "حوراء عبد الامير سلمان", "qaid": "292/1", "page": "", "review": false}, {"id": 58, "name": "حوراء مهند ناجي", "qaid": "247/1", "page": "", "review": false}, {"id": 59, "name": "خديجة علي عبدالله", "qaid": "160/1", "page": "", "review": false}, {"id": 60, "name": "خديجة عماد رمضان", "qaid": "127/1", "page": "", "review": false}, {"id": 61, "name": "خديجة علاء عبد المطلب", "qaid": "35/1", "page": "", "review": false}, {"id": 62, "name": "خديجة وليد عبد علي", "qaid": "186/1", "page": "", "review": false}, {"id": 63, "name": "خلود وليد كريم", "qaid": "67/1", "page": "", "review": false}, {"id": 64, "name": "رتاج قصي سعيد", "qaid": "256/1", "page": "", "review": false}, {"id": 65, "name": "رزان كاظم محمد", "qaid": "148/1", "page": "", "review": false}, {"id": 66, "name": "رفل حيدر عبد القادر", "qaid": "242/1", "page": "", "review": false}, {"id": 67, "name": "روان احمد جميل", "qaid": "159/1", "page": "", "review": false}, {"id": 68, "name": "رباب ميثم محمد", "qaid": "200/1", "page": "", "review": false}, {"id": 69, "name": "رقية باسل عبد الرزاق", "qaid": "137/1", "page": "", "review": false}, {"id": 70, "name": "رقية عباس حافظ", "qaid": "252/1", "page": "", "review": false}, {"id": 71, "name": "رقية محمود عبد الرسول", "qaid": "264/1", "page": "", "review": false}, {"id": 72, "name": "رقية صلاح هادي", "qaid": "25/1", "page": "", "review": false}, {"id": 73, "name": "روان عبد الكريم حامد", "qaid": "21/1", "page": "", "review": false}, {"id": 74, "name": "رقية اكرم جواد", "qaid": "8/1", "page": "", "review": false}, {"id": 75, "name": "رقية حسن علي", "qaid": "168/1", "page": "", "review": false}, {"id": 76, "name": "رقية صفاء يوسف", "qaid": "31/1", "page": "", "review": false}, {"id": 77, "name": "رقية عبد العزيز جنديل", "qaid": "188/1", "page": "", "review": false}, {"id": 78, "name": "رقية عقيل هادي", "qaid": "150/1", "page": "", "review": false}, {"id": 79, "name": "رقية علي عبد الرضا", "qaid": "144/1", "page": "", "review": false}, {"id": 80, "name": "رقية قيس مهدي", "qaid": "317/1", "page": "", "review": false}, {"id": 81, "name": "رحمة حيدر طه", "qaid": "193/1", "page": "", "review": false}, {"id": 82, "name": "رقية صادق جعفر", "qaid": "", "page": "", "review": true}, {"id": 83, "name": "رقية عصام ابراهيم", "qaid": "261/1", "page": "", "review": false}, {"id": 84, "name": "روان علي رمضان", "qaid": "196/1", "page": "", "review": false}, {"id": 85, "name": "روان محمد عبد الباقي", "qaid": "234/1", "page": "", "review": false}, {"id": 86, "name": "رقية عبدالله كاظم", "qaid": "227/1", "page": "", "review": false}, {"id": 87, "name": "رقية اسعد محسن", "qaid": "", "page": "", "review": true}, {"id": 88, "name": "رقية حسين يونس", "qaid": "259/1", "page": "", "review": false}, {"id": 89, "name": "رقية احمد عبد المجيد", "qaid": "53/1", "page": "", "review": false}, {"id": 90, "name": "رقية احمد ناجي", "qaid": "92/1", "page": "", "review": false}, {"id": 91, "name": "رقية حسين لفتة", "qaid": "120/1", "page": "", "review": false}, {"id": 92, "name": "رقية سالم سعد", "qaid": "111/1", "page": "", "review": false}, {"id": 93, "name": "رقية محمد زيدان", "qaid": "52/1", "page": "", "review": false}, {"id": 94, "name": "رقية محمود احمد", "qaid": "101/1", "page": "", "review": false}, {"id": 95, "name": "روان احمد عبد", "qaid": "113/1", "page": "", "review": false}, {"id": 96, "name": "رقية جعفر زوير", "qaid": "164/1", "page": "", "review": false}, {"id": 97, "name": "رغد صلاح سعد", "qaid": "س", "page": "", "review": true}, {"id": 98, "name": "رقية حمادة صالح", "qaid": "226/1", "page": "", "review": false}, {"id": 99, "name": "ريام احمد حسن", "qaid": "205/1", "page": "", "review": false}, {"id": 100, "name": "رسل ميثم عاطف", "qaid": "279/1", "page": "", "review": false}, {"id": 101, "name": "رقية حكيم خالد", "qaid": "291/1", "page": "", "review": false}, {"id": 102, "name": "رقية رياض فياض", "qaid": "297/1", "page": "", "review": false}, {"id": 103, "name": "رحمة علاء حاتم", "qaid": "301/1", "page": "", "review": false}, {"id": 104, "name": "رقية عدي عبد الزهرة", "qaid": "305/1", "page": "", "review": false}, {"id": 105, "name": "رقية مهند محمد حكيم", "qaid": "309/1", "page": "", "review": false}, {"id": 106, "name": "ريماس قيس محسن", "qaid": "310/1", "page": "", "review": false}, {"id": 107, "name": "ريان محمود عبد الرسول", "qaid": "314/1", "page": "", "review": false}, {"id": 108, "name": "رقية محمد سلمان", "qaid": "355/1", "page": "", "review": false}, {"id": 109, "name": "رقية محمد خليل", "qaid": "357/1", "page": "", "review": false}, {"id": 110, "name": "رقية احمد عدنان", "qaid": "363/1", "page": "", "review": false}, {"id": 111, "name": "زينب علي طالب", "qaid": "1/1", "page": "", "review": false}, {"id": 112, "name": "زهراء سلام جواد", "qaid": "150/1", "page": "", "review": false}, {"id": 113, "name": "زينب جلال دايل", "qaid": "138/1", "page": "", "review": false}, {"id": 114, "name": "زينب حيدر حاجم", "qaid": "149/1", "page": "", "review": false}, {"id": 115, "name": "زينب كرار عبد الجبار", "qaid": "130/1", "page": "", "review": false}, {"id": 116, "name": "زهراء احمد نجم", "qaid": "158/1", "page": "", "review": false}, {"id": 117, "name": "زهراء خليل ابراهيم", "qaid": "166/1", "page": "", "review": false}, {"id": 118, "name": "زهرة سعدون منخل", "qaid": "248/1", "page": "", "review": false}, {"id": 119, "name": "زهراء ولاء عبدالله", "qaid": "157/1", "page": "", "review": false}, {"id": 120, "name": "زينب حسين مطر", "qaid": "155/1", "page": "", "review": false}, {"id": 121, "name": "زهراء حيدر مهند", "qaid": "9/1", "page": "", "review": false}, {"id": 122, "name": "زهراء محمود احمد", "qaid": "96/1", "page": "", "review": false}, {"id": 123, "name": "زهراء صفاء يوسف", "qaid": "75/1", "page": "", "review": false}, {"id": 124, "name": "زهراء عدي عودة", "qaid": "110/1", "page": "", "review": false}, {"id": 125, "name": "زهراء حيدر حسين", "qaid": "216/1", "page": "", "review": false}, {"id": 126, "name": "زهراء علي عبدالله", "qaid": "36/1", "page": "", "review": false}, {"id": 127, "name": "زينب عزوان كاطع", "qaid": "48/1", "page": "", "review": false}, {"id": 128, "name": "زينب يسر مطشر", "qaid": "46/1", "page": "", "review": false}, {"id": 129, "name": "زهراء مشتاق عباس", "qaid": "173/1", "page": "", "review": false}, {"id": 130, "name": "زهراء عدنان عبد المهدي", "qaid": "241/1", "page": "", "review": false}, {"id": 131, "name": "زينب منذر مطشر", "qaid": "271/1", "page": "", "review": false}, {"id": 132, "name": "زينب اثير عبد الكريم", "qaid": "57/1", "page": "", "review": false}, {"id": 133, "name": "زينب ساجد محمد", "qaid": "121/1", "page": "", "review": false}, {"id": 134, "name": "زينب صبيح فاضل", "qaid": "55/1", "page": "", "review": false}, {"id": 135, "name": "زينب عمر طارق", "qaid": "56/1", "page": "", "review": false}, {"id": 136, "name": "زينب محمد كاظم", "qaid": "185/1", "page": "", "review": false}, {"id": 137, "name": "زينب محمود احمد", "qaid": "98/1", "page": "", "review": false}, {"id": 138, "name": "زهراء مهدي عودة", "qaid": "211/1", "page": "", "review": false}, {"id": 139, "name": "زينب سامي صبيح", "qaid": "215/1", "page": "", "review": false}, {"id": 140, "name": "زهراء منعم جمعة", "qaid": "323/1", "page": "", "review": false}, {"id": 141, "name": "زينب مشكور حسن", "qaid": "224/1", "page": "", "review": false}, {"id": 142, "name": "زهراء مهدي داود", "qaid": "93/1", "page": "", "review": false}, {"id": 143, "name": "زهراء مصطفى عبد الجبار", "qaid": "270/1", "page": "", "review": false}, {"id": 144, "name": "زينب مصطفى داخل", "qaid": "302/1", "page": "", "review": false}, {"id": 145, "name": "زهراء حسين فياض", "qaid": "306/1", "page": "", "review": false}, {"id": 146, "name": "زهراء عدي لطيف", "qaid": "311/1", "page": "", "review": false}, {"id": 147, "name": "زينب عيسى ناظر", "qaid": "315/1", "page": "", "review": false}, {"id": 148, "name": "زهراء عباس كاظم", "qaid": "316/1", "page": "", "review": false}, {"id": 149, "name": "زهراء محمد سلمان", "qaid": "353/1", "page": "", "review": false}, {"id": 150, "name": "زهراء محمد مالك", "qaid": "359/1", "page": "", "review": false}, {"id": 151, "name": "زهراء خالد عبد الرحمن", "qaid": "362/1", "page": "", "review": false}, {"id": 152, "name": "زينب اكرم كريم", "qaid": "85/1", "page": "", "review": false}, {"id": 153, "name": "زينب حامد محمد", "qaid": "366/1", "page": "", "review": false}, {"id": 154, "name": "سارة جمال ناصر", "qaid": "151/1", "page": "", "review": false}, {"id": 155, "name": "سكينة محمد ضياء", "qaid": "112/1", "page": "", "review": false}, {"id": 156, "name": "سراب سلام بحر", "qaid": "10/1", "page": "", "review": false}, {"id": 157, "name": "سكينة علي عبدالله", "qaid": "س", "page": "", "review": true}, {"id": 158, "name": "سكينة رضا عدنان", "qaid": "13/1", "page": "", "review": false}, {"id": 159, "name": "سارة صفاء خلف", "qaid": "86/1", "page": "", "review": false}, {"id": 160, "name": "سجى محمود مالك", "qaid": "235/1", "page": "", "review": false}, {"id": 161, "name": "سكينة محمد صبري", "qaid": "289/1", "page": "", "review": false}, {"id": 162, "name": "سارة صفاء رحيم", "qaid": "293/1", "page": "", "review": false}, {"id": 163, "name": "سرى سلام بحر", "qaid": "361/1", "page": "", "review": false}, {"id": 164, "name": "سارة حيدر عبد الرزاق", "qaid": "351/1", "page": "", "review": false}, {"id": 165, "name": "شمس اسعد نجم", "qaid": "19/1", "page": "", "review": false}, {"id": 166, "name": "شمس كاظم طعمة", "qaid": "354/1", "page": "", "review": false}, {"id": 167, "name": "طيبة محمد خضير", "qaid": "6/1", "page": "", "review": false}, {"id": 168, "name": "عذراء فائز حميد", "qaid": "258/1", "page": "", "review": false}, {"id": 169, "name": "علا هشام توفيق", "qaid": "118/1", "page": "", "review": false}, {"id": 170, "name": "عذراء عمار جبارة", "qaid": "265/1", "page": "", "review": false}, {"id": 171, "name": "عذراء علي كاظم", "qaid": "173/1", "page": "", "review": false}, {"id": 172, "name": "غدير رعد عبود", "qaid": "249/1", "page": "", "review": false}, {"id": 173, "name": "غدير عماد طارق", "qaid": "49/1", "page": "", "review": false}, {"id": 174, "name": "غدير رائد عبد الباري", "qaid": "284/1", "page": "", "review": false}, {"id": 175, "name": "فاطمة حسن علي", "qaid": "132/1", "page": "", "review": false}, {"id": 176, "name": "فاطمة حمزة حاجم", "qaid": "128/1", "page": "", "review": false}, {"id": 177, "name": "فاطمة حيدر صالح", "qaid": "162/1", "page": "", "review": false}, {"id": 178, "name": "فاطمة صباح قادر", "qaid": "172/1", "page": "", "review": false}, {"id": 179, "name": "فاتن ميثم محمد", "qaid": "145/1", "page": "", "review": false}, {"id": 180, "name": "فاطمة علي عبد الزهرة", "qaid": "240/1", "page": "", "review": false}, {"id": 181, "name": "فاطمة حلمي عبد الغني", "qaid": "77/1", "page": "", "review": false}, {"id": 182, "name": "فاطمة رعد عبد الرزاق", "qaid": "29/1", "page": "", "review": false}, {"id": 183, "name": "فاطمة صبيح عبد العزيز", "qaid": "11/1", "page": "", "review": false}, {"id": 184, "name": "فاطمة صلاح سالم", "qaid": "7/1", "page": "", "review": false}, {"id": 185, "name": "فاطمة محمود احمد", "qaid": "97/1", "page": "", "review": false}, {"id": 186, "name": "فاطمة صباح نوري", "qaid": "41/1", "page": "", "review": false}, {"id": 187, "name": "فاطمة احمد علي", "qaid": "192/1", "page": "", "review": false}, {"id": 188, "name": "فاطمة ثائر عدنان", "qaid": "251/1", "page": "", "review": false}, {"id": 189, "name": "فاطمة حمدي يحيى", "qaid": "76/1", "page": "", "review": false}, {"id": 190, "name": "فاطمة عادل شلش", "qaid": "165/1", "page": "", "review": false}, {"id": 191, "name": "فاطمة علي صالح", "qaid": "222/1", "page": "", "review": false}, {"id": 192, "name": "فاطمة قصي سعيد", "qaid": "218/1", "page": "", "review": false}, {"id": 193, "name": "فاطمة مشتاق عباس", "qaid": "175/1", "page": "", "review": false}, {"id": 194, "name": "فدك محمد كاظم", "qaid": "62/1", "page": "", "review": false}, {"id": 195, "name": "فاطمة علاء حاتم", "qaid": "72/1", "page": "", "review": false}, {"id": 196, "name": "فاطمة حسون مظاهر", "qaid": "183/1", "page": "", "review": false}, {"id": 197, "name": "فاطمة علي عبدالله", "qaid": "105/1", "page": "", "review": false}, {"id": 198, "name": "فاطمة محمد كاظم", "qaid": "184/1", "page": "", "review": false}, {"id": 199, "name": "فرح ماجد رسول", "qaid": "116/1", "page": "", "review": false}, {"id": 200, "name": "فاطمة عمار لفتة", "qaid": "268/1", "page": "", "review": false}, {"id": 201, "name": "فاطمة اسعد محسن", "qaid": "177/1", "page": "", "review": false}, {"id": 202, "name": "فاطمة حيدر طه", "qaid": "210/1", "page": "", "review": false}, {"id": 203, "name": "فاطمة علي جواد", "qaid": "232/1", "page": "", "review": false}, {"id": 204, "name": "فاطمة محمد جباري", "qaid": "209/1", "page": "", "review": false}, {"id": 205, "name": "فاطمة قيس عدنان", "qaid": "191/1", "page": "", "review": false}, {"id": 206, "name": "فاطمة مهند حامد", "qaid": "س", "page": "", "review": true}, {"id": 207, "name": "فاطمة نجم عبدالله", "qaid": "202/1", "page": "", "review": false}, {"id": 208, "name": "فاطمة مهيب خالد", "qaid": "262/1", "page": "", "review": false}, {"id": 209, "name": "فاطمة قيصر سامي", "qaid": "294/1", "page": "", "review": false}, {"id": 210, "name": "فاطمة حسن طاهر", "qaid": "299/1", "page": "", "review": false}, {"id": 211, "name": "فاطمة منتصر صالح", "qaid": "307/1", "page": "", "review": false}, {"id": 212, "name": "فاطمة حكمت ابراهيم", "qaid": "308/1", "page": "", "review": false}, {"id": 213, "name": "فاطمة سالم عطيوي", "qaid": "317/1", "page": "", "review": false}, {"id": 214, "name": "فاطمة ميثاق عباس", "qaid": "325/1", "page": "", "review": false}, {"id": 215, "name": "فاطمة اياد طارق", "qaid": "328/1", "page": "", "review": false}, {"id": 216, "name": "فاطمة ضياء عادل", "qaid": "333/1", "page": "", "review": false}, {"id": 217, "name": "فاطمة عبد الامير غانم", "qaid": "342/1", "page": "", "review": false}, {"id": 218, "name": "فاطمة شفيق محيسن", "qaid": "346/1", "page": "", "review": false}, {"id": 219, "name": "فاطمة جمال مصطفى", "qaid": "347/1", "page": "", "review": false}, {"id": 220, "name": "فاطمة رأفت عبود", "qaid": "356/1", "page": "", "review": false}, {"id": 221, "name": "كوثر محمد نوري", "qaid": "س", "page": "", "review": true}, {"id": 222, "name": "كوثر هشام يوسف", "qaid": "47/1", "page": "", "review": false}, {"id": 223, "name": "كوفان محمد علي", "qaid": "212/1", "page": "", "review": false}, {"id": 224, "name": "كوثر حيدر صباح", "qaid": "37/1", "page": "", "review": false}, {"id": 225, "name": "كوثر حسين فياض", "qaid": "304/1", "page": "", "review": false}, {"id": 226, "name": "لجين حسن عبد الحميد", "qaid": "2/1", "page": "", "review": false}, {"id": 227, "name": "لجين حيدر نعمة", "qaid": "50/1", "page": "", "review": false}, {"id": 228, "name": "ملاك علي احمد", "qaid": "4/1", "page": "", "review": false}, {"id": 229, "name": "مريم علي عبود", "qaid": "153/1", "page": "", "review": false}, {"id": 230, "name": "مريم محمد الهادي", "qaid": "199/1", "page": "", "review": false}, {"id": 231, "name": "ملك احمد عبد الكاظم", "qaid": "156/1", "page": "", "review": false}, {"id": 232, "name": "ملك سلام صدام", "qaid": "152/1", "page": "", "review": false}, {"id": 233, "name": "ملك محمد علي", "qaid": "129/1", "page": "", "review": false}, {"id": 234, "name": "مروة مؤتمن عبد الصمد", "qaid": "23/1", "page": "", "review": false}, {"id": 235, "name": "مريم محمد حسن", "qaid": "206/1", "page": "", "review": false}, {"id": 236, "name": "ملك عباس عبد الكريم", "qaid": "246/1", "page": "", "review": false}, {"id": 237, "name": "منارة عادل ناطق", "qaid": "14/1", "page": "", "review": false}, {"id": 238, "name": "مريم نبيل عبد القادر", "qaid": "221/1", "page": "", "review": false}, {"id": 239, "name": "مروة صدام جبار", "qaid": "61/1", "page": "", "review": false}, {"id": 240, "name": "ملاك سليم خلف", "qaid": "103/1", "page": "", "review": false}, {"id": 241, "name": "منى نعمان احمد", "qaid": "3/1", "page": "", "review": false}, {"id": 242, "name": "مريم حيدر عبد الكاظم", "qaid": "197/1", "page": "", "review": false}, {"id": 243, "name": "مريم حمزة عباس", "qaid": "60/1", "page": "", "review": false}, {"id": 244, "name": "مريم صبيح فاضل", "qaid": "54/1", "page": "", "review": false}, {"id": 245, "name": "ملك كاظم طعمة", "qaid": "219/1", "page": "", "review": false}, {"id": 246, "name": "مريم علاء كاظم", "qaid": "81/1", "page": "", "review": false}, {"id": 247, "name": "مريم فالح عبد الرزاق", "qaid": "189/1", "page": "", "review": false}, {"id": 248, "name": "منار ميعاد سعيد", "qaid": "220/1", "page": "", "review": false}, {"id": 249, "name": "منة الله عماد احمد", "qaid": "9/1", "page": "", "review": false}, {"id": 250, "name": "مريم ميلاد سعيد", "qaid": "266/1", "page": "", "review": false}, {"id": 251, "name": "مرام محمد عبد الحسين", "qaid": "250/1", "page": "", "review": false}, {"id": 252, "name": "ملاك نعيم عودة", "qaid": "283/1", "page": "", "review": false}, {"id": 253, "name": "ملك محمد عبد الرسول", "qaid": "288/1", "page": "", "review": false}, {"id": 254, "name": "ميقات جعفر عودة", "qaid": "296/1", "page": "", "review": false}, {"id": 255, "name": "مريم عمار جبارة", "qaid": "298/", "page": "", "review": true}, {"id": 256, "name": "ماريا عادل ناطق", "qaid": "300/1", "page": "", "review": false}, {"id": 257, "name": "مريم محمد صادق", "qaid": "163/1", "page": "", "review": false}, {"id": 258, "name": "نزهة حسين صالح", "qaid": "27/1", "page": "", "review": false}, {"id": 259, "name": "نبأ عبد العال محمد", "qaid": "117/1", "page": "", "review": false}, {"id": 260, "name": "نور الهدى احمد محمود", "qaid": "141/1", "page": "", "review": false}, {"id": 261, "name": "نرجس حيدر عبد القادر", "qaid": "42/1", "page": "", "review": false}, {"id": 262, "name": "نرجس عقيل عبد العزيز", "qaid": "40/1", "page": "", "review": false}, {"id": 263, "name": "نرجس مصطفى لفتة", "qaid": "171/1", "page": "", "review": false}, {"id": 264, "name": "نور حيدر عبد", "qaid": "43/1", "page": "", "review": false}, {"id": 265, "name": "نور سلام صدام", "qaid": "91/1", "page": "", "review": false}, {"id": 266, "name": "نبأ عباس لفتة", "qaid": "254/1", "page": "", "review": false}, {"id": 267, "name": "نرجس حيدر محمد", "qaid": "71/1", "page": "", "review": false}, {"id": 268, "name": "نغم حيدر منعم", "qaid": "194/1", "page": "", "review": false}, {"id": 269, "name": "نور التقى علي هادي", "qaid": "245/1", "page": "", "review": false}, {"id": 270, "name": "نور محمد شلش", "qaid": "146/1", "page": "", "review": false}, {"id": 271, "name": "نور احمد جميل", "qaid": "179/1", "page": "", "review": false}, {"id": 272, "name": "نجلاء كاظم عبد القادر", "qaid": "313/1", "page": "", "review": false}, {"id": 273, "name": "نور علاء سلمان", "qaid": "80/1", "page": "", "review": false}, {"id": 274, "name": "نور الهدى علي عبد الوهاب", "qaid": "365/1", "page": "", "review": false}, {"id": 275, "name": "نرجس زيدون طارق", "qaid": "337/1", "page": "", "review": false}, {"id": 276, "name": "نرجس قصي نجم", "qaid": "335/1", "page": "", "review": false}, {"id": 277, "name": "نجاة حيدر عبد الزهرة", "qaid": "318/1", "page": "", "review": false}, {"id": 278, "name": "هاجر رعد علي", "qaid": "3/1", "page": "", "review": false}, {"id": 279, "name": "هدى عبد اللطيف عبد الامير", "qaid": "132/1", "page": "", "review": false}, {"id": 280, "name": "هدى قصي سلمان", "qaid": "154/1", "page": "", "review": false}, {"id": 281, "name": "هاجر ثائر عدنان", "qaid": "26/1", "page": "", "review": false}, {"id": 282, "name": "هاجر رعد علي", "qaid": "3/1", "page": "", "review": false}, {"id": 283, "name": "هدى نعمان احمد", "qaid": "253/1", "page": "", "review": false}, {"id": 284, "name": "وجيهة ضرغام محمود", "qaid": "125/1", "page": "", "review": false}, {"id": 285, "name": "ولاية عقيل عبد العزيز", "qaid": "360/1", "page": "", "review": false}, {"id": 286, "name": "يقين موفق عبد الامير", "qaid": "161/1", "page": "", "review": false}];
+
+
+function normalizeAr(s){
+  return (s||'').toString()
+    .replace(/\u0640/g,'')
+    .replace(/[\u064B-\u0652]/g,'')
+    .replace(/[إأآا]/g,'ا')
+    .replace(/ى/g,'ي')
+    .replace(/ة/g,'ه')
+    .replace(/ؤ/g,'و')
+    .replace(/ئ/g,'ي')
+    .trim();
+}
+
+function loadFromCache(){
+  try{
+    const raw = localStorage.getItem(CACHE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  }catch(e){ return null; }
+}
+function saveToCache(){
+  try{ localStorage.setItem(CACHE_KEY, JSON.stringify(students)); }catch(e){}
+}
+
+// ---------- طابور التعديلات المعلّقة (تُحفظ محلياً وتُرفع عند توفر الإنترنت) ----------
+function loadQueue(){
+  try{ return JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); }catch(e){ return []; }
+}
+function saveQueue(q){
+  try{ localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); }catch(e){}
+  updateStatus();
+}
+function enqueueMany(ops){
+  const ids = new Set(ops.map(o => o.id));
+  const q = loadQueue().filter(o => !ids.has(o.id)); // آخر عملية على نفس السجل تحلّ محل السابقة
+  ops.forEach(o => { o.t = Date.now() + '_' + Math.random().toString(36).slice(2, 8); q.push(o); });
+  saveQueue(q);
+}
+function enqueue(op){ enqueueMany([op]); }
+function applyPending(list){
+  const q = loadQueue();
+  if(!q.length) return list;
+  const map = new Map(list.map(s => [s.id, s]));
+  q.forEach(op => {
+    if(op.type === 'delete') map.delete(op.id);
+    else map.set(op.id, { id: op.id, ...op.data });
+  });
+  return [...map.values()];
+}
+function withTimeout(p, ms = 12000){
+  return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+}
+
+function updateStatus(){
+  const el = document.getElementById('netStatus');
+  if(!el) return;
+  const pending = loadQueue().length;
+  const parts = [];
+  if(!navigator.onLine) parts.push('غير متصل — يعمل بنسخة محلية');
+  if(pending) parts.push(pending.toLocaleString('ar') + ' تعديل بانتظار الرفع');
+  if(lastSyncError) parts.push('تعذرت المزامنة: ' + lastSyncError);
+  el.textContent = parts.join(' • ');
+  el.style.display = parts.length ? 'block' : 'none';
+}
+
+function refreshUi(){
+  document.getElementById('totalCount').textContent = students.length.toLocaleString('ar');
+  updateReviewBadge();
+  refreshDupIfOpen();
+  const q = document.getElementById('searchInput').value;
+  if(q && q.trim().length > 0) renderResults(q);
+}
+
+// ---------- Firestore ----------
+async function ensureLogin(){
+  if(!REQUIRE_LOGIN) return true;
+  await initFirebase();
+  if(auth.authStateReady) await auth.authStateReady();
+  else await new Promise(r => { const u = au.onAuthStateChanged(auth, () => { u(); r(); }); });
+  if(auth.currentUser){ const b = document.getElementById('loginBtn'); if(b) b.style.display = 'none'; return true; }
+  openLogin(false);
+  throw new Error('login-required');
+}
+function openLogin(force){
+  if(!force && loginPrompted) return;
+  loginPrompted = true;
+  document.getElementById('loginOverlay').classList.add('show');
+}
+async function seedFirestoreIfNeeded(){
+  const f = await initFirebase();
+  const metaRef = f.doc(db, META_COL, 'status');
+  const metaSnap = await f.getDoc(metaRef);
+  if(metaSnap.exists() && metaSnap.data().seeded) return false;
+  const probe = await f.getDocs(f.query(f.collection(db, STUDENTS_COL), f.limit(1)));
+  if(!probe.empty){ await f.setDoc(metaRef, { seeded: true }); return false; } // لا نكتب فوق بيانات موجودة
+
+  showToast('جارِ استيراد البيانات الأولية (مرة واحدة)…');
+  const BATCH_SIZE = 450;
+  for(let i = 0; i < SEED_DATA.length; i += BATCH_SIZE){
+    const batch = f.writeBatch(db);
+    SEED_DATA.slice(i, i + BATCH_SIZE).forEach(rec => {
+      const { id, ...data } = rec;
+      batch.set(f.doc(db, STUDENTS_COL, String(id)), data);
+    });
+    await batch.commit();
+  }
+  await f.setDoc(metaRef, { seeded: true });
+  return true;
+}
+
+async function fetchAllFromFirestore(){
+  const f = await initFirebase();
+  const snap = await f.getDocs(f.collection(db, STUDENTS_COL));
+  const arr = [];
+  snap.forEach(d => arr.push({ id: d.id, ...d.data() }));
+  return arr;
+}
+
+async function flushQueue(){
+  const q = loadQueue();
+  if(!q.length) return true;
+  const f = await initFirebase();
+  const done = new Set();
+  const CHUNK = 400;
+  for(let i = 0; i < q.length; i += CHUNK){
+    const chunk = q.slice(i, i + CHUNK);
+    try{
+      const batch = f.writeBatch(db);
+      chunk.forEach(op => {
+        const ref = f.doc(db, STUDENTS_COL, op.id);
+        if(op.type === 'delete') batch.delete(ref); else batch.set(ref, op.data);
+      });
+      await withTimeout(batch.commit(), 30000);
+      chunk.forEach(op => done.add(op.t));
+    }catch(e){ lastSyncError = errText(e); /* تبقى في الطابور للمحاولة لاحقاً */ }
+  }
+  // لا نحذف إلا ما رُفع فعلاً (تعديلات جديدة أثناء الرفع تبقى)
+  const left = loadQueue().filter(o => !done.has(o.t));
+  saveQueue(left);
+  return left.length === 0;
+}
+
+// المزامنة تعمل بالخلفية ولا تمنع استخدام التطبيق
+async function syncWithServer(force){
+  if(syncing || !navigator.onLine) return false;
+  syncing = true;
+  const hadPending = loadQueue().length > 0;
+  try{
+    await withTimeout(initFirebase(), 15000);
+    lastSyncError = '';
+    await ensureLogin();
+    const last = Number(localStorage.getItem(SYNC_KEY)) || 0;
+    const stale = force || !last || (Date.now() - last > SYNC_MAX_AGE);
+    if(stale){ try{ await withTimeout(seedFirestoreIfNeeded(), 90000); }catch(e){ lastSyncError = errText(e); } }
+    const flushed = await flushQueue();
+    if(stale){
+      const fresh = await withTimeout(fetchAllFromFirestore(), 30000);
+      {
+        students = applyPending(fresh);
+        saveToCache();
+        try{ localStorage.setItem(SYNC_KEY, String(Date.now())); }catch(e){}
+        refreshUi();
+      }
+    }
+    if(hadPending && flushed) showToast('تمت مزامنة التعديلات');
+    return !lastSyncError;
+  }catch(e){
+    lastSyncError = errText(e);
+    return false;
+  }finally{
+    syncing = false;
+    updateStatus();
+  }
+}
+
+async function loadStudents(){
+  // العرض فوراً من النسخة المحلية (أو البيانات الأولية) ثم المزامنة بالخلفية
+  const cached = loadFromCache();
+  students = (cached && cached.length)
+    ? cached
+    : SEED_DATA.map(({ id, ...rest }) => ({ id: String(id), ...rest }));
+  document.getElementById('totalCount').textContent = students.length.toLocaleString('ar');
+  updateReviewBadge();
+  refreshDupIfOpen();
+  updateStatus();
+  renderEmpty();
+  syncWithServer(false);
+}
+
+async function refreshFromServer(){
+  if(!navigator.onLine){ showToast('لا يوجد اتصال — يعمل الموقع بنسخة محلية'); return; }
+  if(syncing){ showToast('المزامنة جارية بالفعل…'); return; }
+  showToast('جارِ التحديث من القاعدة…');
+  const ok = await syncWithServer(true);
+  showToast(ok ? 'تم التحديث' : ('تعذر التحديث: ' + (lastSyncError || 'تحقق من الاتصال')));
+  if(ok) renderResults(document.getElementById('searchInput').value);
+}
+window.refreshFromServer = refreshFromServer;
+
+function updateReviewBadge(){
+  const flagged = students.filter(s => s.review);
+  const btn = document.getElementById('reviewBtn');
+  if(flagged.length > 0){
+    btn.style.display = 'block';
+    document.getElementById('reviewCount').textContent = flagged.length.toLocaleString('ar');
+  } else {
+    btn.style.display = 'none';
+  }
+}
+
+function attachCardListeners(box){
+  box.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', (e) => {
+      if(e.target.closest('.btn-mini, .icon-btn')) return;
+      card.classList.toggle('open');
+    });
+  });
+  box.querySelectorAll('.icon-btn').forEach(btn => {
+    btn.addEventListener('click', () => openSheet(btn.dataset.id));
+  });
+  box.querySelectorAll('.btn-mini.edit').forEach(btn => {
+    btn.addEventListener('click', () => openSheet(btn.dataset.id));
+  });
+  box.querySelectorAll('.btn-mini.del').forEach(btn => {
+    btn.addEventListener('click', () => deleteStudent(btn.dataset.id));
+  });
+}
+
+function renderReviewResults(){
+  const meta = document.getElementById('resultsMeta');
+  const box = document.getElementById('results');
+  const flagged = students.filter(s => s.review);
+  document.getElementById('searchInput').value = '';
+  if(flagged.length === 0){
+    meta.textContent = '';
+    box.innerHTML = `
+      <div class="empty-state">
+        <div class="glyph">✓</div>
+        <p>لا توجد سجلات تحتاج مراجعة حالياً.</p>
+      </div>`;
+    return;
+  }
+  meta.textContent = flagged.length + ' سجل يحتاج مراجعة — رقم القيد كان غير واضح في الملف الأصلي';
+  box.innerHTML = flagged.map(s => cardHtml(s)).join('');
+  attachCardListeners(box);
+}
+document.getElementById('reviewBtn').addEventListener('click', renderReviewResults);
+
+function escapeHtml(str){
+  return (str||'').toString()
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ---------- البحث: يتجاهل المسافات (عبد الرحمن = عبدالرحمن) ويتسامح مع خطأ حرف ----------
+const compactCache = new Map();
+function compactName(name){
+  let v = compactCache.get(name);
+  if(v === undefined){
+    v = normalizeAr(name).replace(/[\s\u00A0\-_.]+/g, '');
+    compactCache.set(name, v);
+  }
+  return v;
+}
+function levWithin(a, b, max){
+  if(Math.abs(a.length - b.length) > max) return false;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for(let i = 1; i <= a.length; i++){
+    const cur = [i];
+    let rowMin = i;
+    for(let j = 1; j <= b.length; j++){
+      const c = a[i-1] === b[j-1] ? 0 : 1;
+      const v = Math.min(prev[j] + 1, cur[j-1] + 1, prev[j-1] + c);
+      cur.push(v);
+      if(v < rowMin) rowMin = v;
+    }
+    if(rowMin > max) return false;
+    prev = cur;
+  }
+  return prev[b.length] <= max;
+}
+function fuzzyContains(name, q, max){
+  for(let len = q.length - max; len <= q.length + max; len++){
+    if(len < 1) continue;
+    for(let i = 0; i + len <= name.length; i++){
+      if(levWithin(name.substr(i, len), q, max)) return true;
+    }
+  }
+  return false;
+}
+function searchStudents(query){
+  const nq = normalizeAr(query);
+  const cq = nq.replace(/[\s\u00A0\-_.]+/g, '');
+  const tokens = nq.split(/\s+/).filter(x => x.length >= 2);
+  const exact = [], partial = [];
+  students.forEach(s => {
+    const cn = compactName(s.name);
+    if(cn.includes(cq)) exact.push(s);
+    else if(tokens.length > 1 && tokens.every(x => cn.includes(x))) partial.push(s);
+  });
+  exact.sort((a, b) => compactName(a.name).indexOf(cq) - compactName(b.name).indexOf(cq));
+  let list = exact.concat(partial);
+  let fuzzy = false;
+  if(list.length === 0 && cq.length >= 5){
+    const max = cq.length >= 9 ? 2 : 1;
+    list = students.filter(s => fuzzyContains(compactName(s.name), cq, max));
+    fuzzy = list.length > 0;
+  }
+  return { list, fuzzy };
+}
+
+function attachAddButtons(box, rawName){
+  box.querySelectorAll('[data-add-name]').forEach(el => {
+    el.addEventListener('click', () => openSheet(null, rawName));
+  });
+}
+
+function renderEmpty(){
+  document.getElementById('resultsMeta').textContent = '';
+  const box = document.getElementById('results');
+  box.innerHTML = `
+    <div class="empty-state">
+      <div class="glyph">🌸</div>
+      <p>اكتب اسم الطالبة في خانة البحث لعرض قيده وصفحته.</p>
+      <p>يمكنك أيضاً إضافة قيد جديد من الزر أدناه.</p>
+    </div>`;
+}
+
+function renderResults(query){
+  const meta = document.getElementById('resultsMeta');
+  const box = document.getElementById('results');
+
+  if(!query || query.trim().length < 3){
+    if(query && query.trim().length > 0){
+      meta.textContent = '';
+      box.innerHTML = `
+        <div class="empty-state">
+          <div class="glyph">…</div>
+          <p>أدخل 3 أحرف على الأقل من اسم الطالبة لعرض النتائج.</p>
+        </div>`;
+    } else {
+      renderEmpty();
+    }
+    return;
+  }
+
+  const raw = query.trim();
+  const { list: matches, fuzzy } = searchStudents(query);
+
+  if(matches.length === 0){
+    meta.textContent = 'لا توجد نتائج';
+    box.innerHTML = `
+      <div class="empty-state">
+        <div class="glyph">✕</div>
+        <p>لم يُعثر على أي طالبة بهذا الاسم.</p>
+        <button class="btn-add" data-add-name="1">+ إضافة قيد لهذا الطالبة</button>
+      </div>`;
+    attachAddButtons(box, raw);
+    return;
+  }
+
+  const countTxt = matches.length > 50
+    ? (matches.length + ' نتيجة — تُعرض أول 50، دقّق البحث أكثر لتضييق النتائج')
+    : (matches.length + ' نتيجة');
+  meta.textContent = fuzzy ? ('لا يوجد تطابق تام — ' + countTxt + ' (نتائج مقاربة)') : countTxt;
+  box.innerHTML = matches.slice(0, 50).map(s => cardHtml(s)).join('') + `
+    <div class="add-hint">لم تجد الطالبة؟ <span class="add-link" data-add-name="1">أضف قيداً جديداً بهذا الاسم</span></div>`;
+  attachCardListeners(box);
+  attachAddButtons(box, raw);
+}
+
+function cardHtml(s){
+  return `
+    <div class="card" data-id="${escapeHtml(String(s.id))}">
+      <div class="card-top">
+        <div class="card-name">${escapeHtml(s.name)}</div>
+        <div class="card-badges">
+          ${s.review ? `<span class="badge" style="background:#FFDDE9;border-color:#F0A9C2;color:#9A2F5A;">تحتاج مراجعة</span>` : ''}
+          ${s.qaid ? `<span class="badge">قيد ${escapeHtml(s.qaid)}</span>` : ''}
+          ${s.page ? `<span class="badge page">ص ${escapeHtml(s.page)}</span>` : ''}
+          <button class="icon-btn" data-id="${escapeHtml(String(s.id))}" title="تعديل" aria-label="تعديل">✎</button>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn-mini edit" data-id="${escapeHtml(String(s.id))}">تعديل</button>
+        <button class="btn-mini del" data-id="${escapeHtml(String(s.id))}">حذف</button>
+      </div>
+    </div>
+  `;
+}
+
+function openSheet(id, prefill){
+  editingId = id || null;
+  const sheet = document.getElementById('sheetOverlay');
+  const title = document.getElementById('sheetTitle');
+  if(id){
+    const s = students.find(x => String(x.id) === String(id));
+    title.textContent = 'تعديل القيد';
+    document.getElementById('f_name').value = s.name || '';
+    document.getElementById('f_qaid').value = s.qaid || '';
+  } else {
+    title.textContent = 'إضافة قيد جديد';
+    ['f_name','f_qaid'].forEach(id2 => document.getElementById(id2).value = '');
+    if(prefill) document.getElementById('f_name').value = prefill;
+  }
+  sheet.classList.add('show');
+  setTimeout(() => {
+    const target = (!id && prefill) ? 'f_qaid' : 'f_name';
+    const el = document.getElementById(target);
+    if(el) el.focus();
+  }, 60);
+}
+
+function closeSheet(){
+  document.getElementById('sheetOverlay').classList.remove('show');
+  editingId = null;
+}
+
+async function saveStudent(){
+  const name = document.getElementById('f_name').value.trim();
+  if(!name){
+    showToast('الرجاء إدخال اسم الطالبة');
+    return;
+  }
+  const data = {
+    name,
+    qaid: document.getElementById('f_qaid').value.trim(),
+    page: '',
+    review: false,
+  };
+  if(!editingId && students.some(x => compactName(x.name) === compactName(name)) && !confirm('يوجد اسم مطابق في السجل. هل تريد إضافة قيد جديد بنفس الاسم؟')) return;
+  const sfx = navigator.onLine ? '' : ' — سيُرفع عند توفر الإنترنت';
+
+  const isNew = !editingId;
+  let id = editingId;
+  if(id){
+    const idx = students.findIndex(x => x.id === id);
+    if(idx > -1) students[idx] = { id, ...data };
+    else students.push({ id, ...data });
+    showToast('تم تحديث القيد' + sfx);
+  } else {
+    id = 'n_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    students.push({ id, ...data });
+    showToast('تمت إضافة القيد الجديد' + sfx);
+  }
+  saveToCache();
+  enqueue({ type: 'set', id, data });
+  document.getElementById('totalCount').textContent = students.length.toLocaleString('ar');
+  updateReviewBadge();
+  refreshDupIfOpen();
+
+  closeSheet();
+  const q = document.getElementById('searchInput').value;
+  if(!isNew && q && q.trim().length > 0){
+    renderResults(q);
+  } else {
+    document.getElementById('searchInput').value = name;
+    renderResults(name);
+  }
+  syncWithServer(false);
+}
+
+async function deleteStudent(id){
+  if(!confirm('هل تريد حذف هذا القيد نهائياً؟')) return;
+  students = students.filter(x => x.id !== id);
+  saveToCache();
+  enqueue({ type: 'delete', id });
+  document.getElementById('totalCount').textContent = students.length.toLocaleString('ar');
+  updateReviewBadge();
+  refreshDupIfOpen();
+  showToast('تم حذف القيد' + (navigator.onLine ? '' : ' — سيُرفع عند توفر الإنترنت'));
+  renderResults(document.getElementById('searchInput').value);
+  syncWithServer(false);
+}
+
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+let debounceTimer;
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  clearTimeout(debounceTimer);
+  const val = e.target.value;
+  debounceTimer = setTimeout(() => renderResults(val), 120);
+});
+
+if(REQUIRE_LOGIN) document.getElementById('loginBtn').style.display = '';
+document.getElementById('loginBtn').addEventListener('click', () => openLogin(true));
+document.getElementById('loginCancel').addEventListener('click', () => document.getElementById('loginOverlay').classList.remove('show'));
+document.getElementById('loginGo').addEventListener('click', async () => {
+  const email = document.getElementById('l_email').value.trim(), pass = document.getElementById('l_pass').value;
+  if(!email || !pass){ showToast('أدخل البريد وكلمة المرور'); return; }
+  try{
+    await initFirebase();
+    await au.signInWithEmailAndPassword(auth, email, pass);
+    document.getElementById('loginOverlay').classList.remove('show');
+    document.getElementById('l_pass').value = '';
+    showToast('تم تسجيل الدخول');
+    syncWithServer(true);
+  }catch(e){ showToast(errText(e)); }
+});
+document.getElementById('addBtn').addEventListener('click', () => openSheet(null));
+document.getElementById('cancelBtn').addEventListener('click', closeSheet);
+document.getElementById('saveBtn').addEventListener('click', saveStudent);
+document.getElementById('sheetOverlay').addEventListener('click', (e) => {
+  if(e.target.id === 'sheetOverlay') closeSheet();
+});
+
+// ---------- استيراد Excel ودمجه ----------
+let xlsxPromise = null;
+function loadXlsx(){
+  if(window.XLSX) return Promise.resolve(window.XLSX);
+  if(!xlsxPromise){
+    xlsxPromise = new Promise((res, rej) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+      s.onload = () => res(window.XLSX);
+      s.onerror = () => { xlsxPromise = null; rej(new Error('xlsx-load')); };
+      document.head.appendChild(s);
+    });
+  }
+  return xlsxPromise;
+}
+
+function cellStr(v){
+  if(v === null || v === undefined) return '';
+  return String(v).trim();
+}
+function toWestern(s){
+  return s.replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660))
+          .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0));
+}
+
+const IMPORT_HEADERS = {
+  name: ['اسم الطالبة', 'اسم الطالب', 'الاسم', 'اسم', 'الطالبة', 'name', 'student'],
+  qaid: ['رقم القيد', 'القيد', 'قيد', 'qaid'],
+  page: ['رقم الصفحة', 'الصفحة', 'صفحة', 'page']
+};
+
+// يبحث عن صف العناوين (اسم / رقم القيد / الصفحة)، وإلا يفترض الترتيب: الاسم ثم القيد ثم الصفحة
+function parseRows(rows){
+  let map = null, start = 0;
+  for(let r = 0; r < Math.min(rows.length, 10) && !map; r++){
+    const found = {};
+    (rows[r] || []).forEach((c, i) => {
+      const v = normalizeAr(cellStr(c)).toLowerCase();
+      if(!v) return;
+      for(const k of ['name', 'qaid', 'page']){
+        const hit = IMPORT_HEADERS[k].some(h => {
+          const nh = normalizeAr(h).toLowerCase();
+          return v === nh || (nh.length >= 4 && v.includes(nh));
+        });
+        if(hit && found[k] === undefined){ found[k] = i; break; }
+      }
+    });
+    if(found.name !== undefined){ map = found; start = r + 1; }
+  }
+  if(!map){ map = { name: 0, qaid: 1, page: 2 }; start = 0; }
+
+  const out = [];
+  for(let r = start; r < rows.length; r++){
+    const row = rows[r] || [];
+    const name = cellStr(row[map.name]).replace(/\s+/g, ' ');
+    if(!name || /^[\d\s.]+$/.test(name)) continue;
+    out.push({
+      name,
+      qaid: map.qaid !== undefined ? toWestern(cellStr(row[map.qaid])) : '',
+      page: map.page !== undefined ? toWestern(cellStr(row[map.page])) : ''
+    });
+  }
+  return out;
+}
+
+function planMerge(records){
+  const byName = new Map();
+  students.forEach(s => {
+    const k = compactName(s.name);
+    if(!byName.has(k)) byName.set(k, []);
+    byName.get(k).push(s);
+  });
+  const plan = { total: records.length, add: [], update: [], same: 0, dupInFile: 0 };
+  const seen = new Set();
+  for(const r of records){
+    const k = compactName(r.name);
+    const fileKey = k + '|' + r.qaid;
+    if(seen.has(fileKey)){ plan.dupInFile++; continue; }
+    seen.add(fileKey);
+    // نفس الطالبة = نفس الاسم (بغض النظر عن المسافات) وأحد رقمي القيد فارغ أو متساوٍ
+    const match = (byName.get(k) || []).find(c => !r.qaid || !c.qaid || String(c.qaid) === r.qaid);
+    if(!match){ plan.add.push(r); continue; }
+    const changes = {};
+    if(r.qaid && String(match.qaid || '') !== r.qaid) changes.qaid = r.qaid;
+    if(r.page && String(match.page || '') !== r.page) changes.page = r.page;
+    if(Object.keys(changes).length) plan.update.push({ student: match, changes });
+    else plan.same++;
+  }
+  return plan;
+}
+
+let pendingPlan = null;
+function renderImportPreview(fileName){
+  const p = pendingPlan;
+  const upd = p.update.length;
+  const sample = p.update.slice(0, 4).map(u => {
+    const bits = [];
+    if(u.changes.qaid !== undefined) bits.push('قيد ' + (u.student.qaid || '—') + ' ← ' + u.changes.qaid);
+    if(u.changes.page !== undefined) bits.push('ص ' + (u.student.page || '—') + ' ← ' + u.changes.page);
+    return '• ' + escapeHtml(u.student.name) + ': ' + bits.join('، ');
+  }).join('<br>');
+  document.getElementById('importBody').innerHTML = `
+    <div class="imp-row"><span>الملف</span><b>${escapeHtml(fileName)}</b></div>
+    <div class="imp-row"><span>صفوف مقروءة</span><b>${p.total.toLocaleString('ar')}</b></div>
+    <div class="imp-row"><span>قيود جديدة (ستُضاف)</span><b>${p.add.length.toLocaleString('ar')}</b></div>
+    <div class="imp-row"><span>موجودة مسبقاً بنفس البيانات (تُتجاهل)</span><b>${p.same.toLocaleString('ar')}</b></div>
+    <div class="imp-row"><span>موجودة وبياناتها مختلفة</span><b>${upd.toLocaleString('ar')}</b></div>
+    ${p.dupInFile ? `<div class="imp-row"><span>مكررة داخل الملف (تُتجاهل)</span><b>${p.dupInFile.toLocaleString('ar')}</b></div>` : ''}
+    ${upd ? `
+      <label class="imp-check"><input type="checkbox" id="importDoUpdate" checked> تحديث القيد/الصفحة للموجودين بقيم الملف</label>
+      <div class="imp-note">${sample}${upd > 4 ? '<br>…' : ''}</div>` : ''}
+    <div class="imp-note">يُحدَّد العمود تلقائياً من العناوين (الاسم / رقم القيد / الصفحة)، وإن لم توجد عناوين فالترتيب: الاسم ثم القيد ثم الصفحة.</div>`;
+  updateImportConfirm();
+  const chk = document.getElementById('importDoUpdate');
+  if(chk) chk.addEventListener('change', updateImportConfirm);
+}
+function updateImportConfirm(){
+  const chk = document.getElementById('importDoUpdate');
+  const doUpd = chk ? chk.checked : false;
+  const nothing = pendingPlan.add.length === 0 && (!doUpd || pendingPlan.update.length === 0);
+  document.getElementById('importConfirm').disabled = nothing;
+  document.getElementById('importConfirm').style.opacity = nothing ? '.45' : '1';
+}
+
+function newId(){ return 'n_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+function applyImport(){
+  const plan = pendingPlan;
+  const chk = document.getElementById('importDoUpdate');
+  const doUpd = chk ? chk.checked : false;
+  const ops = [];
+  plan.add.forEach(r => {
+    const id = newId();
+    const data = { name: r.name, qaid: r.qaid, page: r.page, review: false };
+    students.push({ id, ...data });
+    ops.push({ type: 'set', id, data });
+  });
+  let updated = 0;
+  if(doUpd){
+    plan.update.forEach(u => {
+      Object.assign(u.student, u.changes, { review: false });
+      const { id, ...data } = u.student;
+      ops.push({ type: 'set', id, data });
+      updated++;
+    });
+  }
+  saveToCache();
+  enqueueMany(ops);
+  refreshUi();
+  closeImport();
+  showToast('تم الدمج: ' + plan.add.length.toLocaleString('ar') + ' جديد' + (doUpd ? ' و' + updated.toLocaleString('ar') + ' محدَّث' : '') + (navigator.onLine ? '' : ' — سيُرفع عند توفر الإنترنت'));
+  syncWithServer(false);
+}
+function closeImport(){
+  document.getElementById('importOverlay').classList.remove('show');
+  pendingPlan = null;
+}
+
+document.getElementById('importBtn').addEventListener('click', () => document.getElementById('importFile').click());
+document.getElementById('importFile').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if(!file) return;
+  try{
+    showToast('جارِ قراءة الملف…');
+    const XLSX = await loadXlsx();
+    const isCsv = /\.csv$/i.test(file.name);
+    const wb = isCsv
+      ? XLSX.read(await file.text(), { type: 'string' })
+      : XLSX.read(await file.arrayBuffer(), { type: 'array' });
+    let records = [];
+    wb.SheetNames.forEach(n => {
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true, defval: '' });
+      records = records.concat(parseRows(rows));
+    });
+    if(!records.length){ showToast('لم أجد أسماء في الملف — تأكد من وجود عمود الاسم'); return; }
+    pendingPlan = planMerge(records);
+    renderImportPreview(file.name);
+    document.getElementById('importOverlay').classList.add('show');
+  }catch(err){
+    showToast(err && err.message === 'xlsx-load'
+      ? 'تعذر تحميل مكتبة Excel — يلزم اتصال بالإنترنت لأول استخدام'
+      : 'تعذر قراءة الملف، تأكد أنه Excel أو CSV سليم');
+  }
+});
+document.getElementById('importCancel').addEventListener('click', closeImport);
+document.getElementById('importConfirm').addEventListener('click', applyImport);
+document.getElementById('importOverlay').addEventListener('click', (e) => {
+  if(e.target.id === 'importOverlay') closeImport();
+});
+
+// ---------- استخراج المكررات ----------
+let dupMode = 'name';
+let dupGroups = [];
+
+function findDuplicates(mode){
+  const map = new Map();
+  students.forEach(s => {
+    let k;
+    if(mode === 'name'){
+      k = compactName(s.name);
+    } else {
+      k = toWestern(String(s.qaid || '')).replace(/\s+/g, '');
+      if(!k) return;
+    }
+    if(!k) return;
+    if(!map.has(k)) map.set(k, []);
+    map.get(k).push(s);
+  });
+  return [...map.entries()]
+    .filter(([, items]) => items.length > 1)
+    .map(([key, items]) => ({ key, items }))
+    .sort((a, b) => b.items.length - a.items.length || a.items[0].name.localeCompare(b.items[0].name, 'ar'));
+}
+
+function renderDup(){
+  dupGroups = findDuplicates(dupMode);
+  document.getElementById('dupTabName').classList.toggle('active', dupMode === 'name');
+  document.getElementById('dupTabQp').classList.toggle('active', dupMode === 'qp');
+  const body = document.getElementById('dupBody');
+  if(!dupGroups.length){
+    body.innerHTML = '<div class="empty-state" style="margin:24px auto"><div class="glyph">✓</div><p>لا توجد مكررات ' +
+      (dupMode === 'name' ? 'بالاسم' : 'بالقيد') + '.</p></div>';
+    return;
+  }
+  const total = dupGroups.reduce((n, g) => n + g.items.length, 0);
+  let html = '<div class="dup-summary">' + dupGroups.length.toLocaleString('ar') + ' مجموعة مكررة تضم ' +
+    total.toLocaleString('ar') + ' سجلاً. المسافات والهمزات لا تؤثر على المطابقة.</div>';
+  dupGroups.forEach(g => {
+    let title;
+    if(dupMode === 'name') title = escapeHtml(g.items[0].name.replace(/\s+/g, ' '));
+    else { title = 'قيد ' + escapeHtml(g.key); }
+    html += '<div class="dup-group"><div class="dup-head"><span>' + title + '</span><span class="badge">×' +
+      g.items.length.toLocaleString('ar') + '</span></div>';
+    const sameData = dupMode === 'name' && new Set(g.items.map(s => (s.qaid || '') + '|' + (s.page || ''))).size === 1;
+    g.items.forEach(s => {
+      const info = dupMode === 'name'
+        ? ('قيد ' + escapeHtml(s.qaid || '—') + '')
+        : escapeHtml(s.name.replace(/\s+/g, ' '));
+      html += '<div class="dup-item"><span>' + info + (sameData ? ' <span class="dup-same">(نسخة مطابقة)</span>' : '') +
+        '</span><span class="dup-actions"><button class="btn-mini edit" data-dup-edit="' + escapeHtml(String(s.id)) +
+        '">تعديل</button><button class="btn-mini del" data-dup-del="' + escapeHtml(String(s.id)) + '">حذف</button></span></div>';
+    });
+    html += '</div>';
+  });
+  body.innerHTML = html;
+}
+
+function refreshDupIfOpen(){
+  const o = document.getElementById('dupOverlay');
+  if(o && o.classList.contains('show')) renderDup();
+}
+
+function exportDup(){
+  if(!dupGroups.length){ showToast('لا توجد مكررات لتصديرها'); return; }
+  const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const rows = [['المجموعة', 'الاسم', 'رقم القيد'].map(q).join(',')];
+  dupGroups.forEach((g, i) => {
+    g.items.forEach(s => rows.push([i + 1, s.name.replace(/\s+/g, ' '), s.qaid || ''].map(q).join(',')));
+  });
+  const blob = new Blob(['\uFEFF' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = dupMode === 'name' ? 'مكررات-بالاسم.csv' : 'مكررات-بالقيد.csv';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  showToast('تم تصدير الملف');
+}
+
+document.getElementById('dupBtn').addEventListener('click', () => {
+  renderDup();
+  document.getElementById('dupOverlay').classList.add('show');
+});
+document.getElementById('dupTabName').addEventListener('click', () => { dupMode = 'name'; renderDup(); });
+document.getElementById('dupTabQp').addEventListener('click', () => { dupMode = 'qp'; renderDup(); });
+document.getElementById('dupClose').addEventListener('click', () => document.getElementById('dupOverlay').classList.remove('show'));
+document.getElementById('dupExport').addEventListener('click', exportDup);
+document.getElementById('dupOverlay').addEventListener('click', (e) => {
+  if(e.target.id === 'dupOverlay'){ e.target.classList.remove('show'); return; }
+  const ed = e.target.closest('[data-dup-edit]');
+  if(ed){ openSheet(ed.dataset.dupEdit); return; }
+  const de = e.target.closest('[data-dup-del]');
+  if(de){ deleteStudent(de.dataset.dupDel); }
+});
+
+// ---------- تصدير فهرس PDF (مجمّع بالقيد ومرتب أبجدياً) ----------
+const arCollator = new Intl.Collator('ar', { sensitivity: 'base', numeric: true });
+
+function groupByQaid(){
+  const map = new Map();
+  students.forEach(s => {
+    const k = toWestern(String(s.qaid || '')).replace(/\s+/g, '');
+    if(!map.has(k)) map.set(k, []);
+    map.get(k).push(s);
+  });
+  const keys = [...map.keys()].sort((a, b) => {
+    if(a === '') return 1;
+    if(b === '') return -1;
+    const na = Number(a), nb = Number(b);
+    if(!isNaN(na) && !isNaN(nb)) return na - nb;
+    return arCollator.compare(a, b);
+  });
+  return keys.map(k => ({
+    key: k,
+    label: k === '' ? 'بدون رقم قيد' : 'قيد رقم ' + k,
+    items: map.get(k).slice().sort((a, b) =>
+      arCollator.compare(normalizeAr(a.name).replace(/\s+/g, ' '), normalizeAr(b.name).replace(/\s+/g, ' ')))
+  }));
+}
+
+function openPdfDialog(){
+  const groups = groupByQaid();
+  const row = (id, label, cnt, cls) =>
+    '<label class="pdf-row ' + (cls || '') + '"><input type="checkbox" ' + id + ' checked><span>' + label +
+    '</span><span class="pdf-cnt">' + cnt + '</span></label>';
+  let html = row('id="pdfAll"', 'تحديد الكل', students.length.toLocaleString('ar') + ' طالبة', 'all');
+  groups.forEach(g => {
+    html += row('data-pdf-key="' + escapeHtml(g.key) + '"', escapeHtml(g.label), g.items.length.toLocaleString('ar') + ' طالبة');
+  });
+  document.getElementById('pdfList').innerHTML = html;
+  document.getElementById('pdfOverlay').classList.add('show');
+}
+
+function buildPdfDocument(selected, withSummary){
+  const groups = groupByQaid().filter(g => selected.has(g.key));
+  const total = groups.reduce((n, g) => n + g.items.length, 0);
+  const date = new Date().toLocaleDateString('ar', { year: 'numeric', month: 'long', day: 'numeric' });
+  let html = '';
+  if(withSummary){
+    html += '<section class="pr-cover"><h1>ثانوية نهج البلاغة الأهلية للبنات</h1><h2>فهرس سجل القيود</h2>' +
+      '<div class="pr-date">' + escapeHtml(date) + '</div>' +
+      '<table class="pr-sum"><thead><tr><th>القيد</th><th>عدد الطالبات</th></tr></thead><tbody>' +
+      groups.map(g => '<tr><td>' + escapeHtml(g.label) + '</td><td>' + g.items.length.toLocaleString('ar') + '</td></tr>').join('') +
+      '<tr class="tot"><td>المجموع</td><td>' + total.toLocaleString('ar') + '</td></tr></tbody></table></section>';
+  }
+  groups.forEach(g => {
+    html += '<section class="pr-sec"><h2><span>' + escapeHtml(g.label) + '</span><small>عدد الطالبات: ' +
+      g.items.length.toLocaleString('ar') + '</small></h2><div class="pr-list">' +
+      g.items.map((s, i) =>
+        '<div class="pr-row"><span class="pr-n">' + (i + 1).toLocaleString('ar') + '</span><span class="pr-name">' +
+        escapeHtml(s.name.replace(/\s+/g, ' ')) + '</span><span class="pr-pg">' +
+        (s.page ? 'ص ' + escapeHtml(s.page) : '—') + '</span></div>').join('') +
+      '</div></section>';
+  });
+  return html;
+}
+
+function buildAlphaDocument(withSummary, opts){
+  const all = students.slice().sort((a, b) =>
+    arCollator.compare(normalizeAr(a.name).replace(/\s+/g, ' '), normalizeAr(b.name).replace(/\s+/g, ' ')));
+  const letters = [];
+  const byLetter = new Map();
+  all.forEach(s => {
+    const first = normalizeAr(s.name).replace(/\s+/g, '').charAt(0) || '؟';
+    if(!byLetter.has(first)){ byLetter.set(first, []); letters.push(first); }
+    byLetter.get(first).push(s);
+  });
+  const date = new Date().toLocaleDateString('ar', { year: 'numeric', month: 'long', day: 'numeric' });
+  let html = '';
+  if(withSummary){
+    html += '<section class="pr-cover"><h1>ثانوية نهج البلاغة الأهلية للبنات</h1><h2>الدليل الأبجدي لجميع الطالبات</h2>' +
+      '<div class="pr-date">' + escapeHtml(date) + '</div>' +
+      '<table class="pr-sum"><thead><tr><th>الحرف</th><th>عدد الطالبات</th></tr></thead><tbody>' +
+      letters.map(l => '<tr><td>' + escapeHtml(l) + '</td><td>' + byLetter.get(l).length.toLocaleString('ar') + '</td></tr>').join('') +
+      '<tr class="tot"><td>المجموع</td><td>' + all.length.toLocaleString('ar') + '</td></tr></tbody></table></section>';
+  }
+  let n = 0;
+  html += '<section class="pr-sec pr-alpha">';
+  if(!opts.divider){
+    html += '<h2><span>الدليل الأبجدي</span><small>عدد الطالبات: ' + all.length.toLocaleString('ar') + '</small></h2>';
+  }
+  const ind = v => String(v == null ? '' : v).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  letters.forEach(l => {
+    const items = byLetter.get(l);
+    if(opts.divider){
+      html += '<div class="pr-divider"><div class="big">' + escapeHtml(l) + '</div><small>' +
+        items.length.toLocaleString('ar') + ' طالبة</small></div>';
+    }
+    let rows = items.map((s, i) => {
+      n++;
+      return '<tr class="' + (i % 2 ? 'alt' : '') + '"><td class="c">' + ind(n) + '</td><td class="nm">' +
+        escapeHtml(s.name.replace(/\s+/g, ' ')) + '</td><td class="c">' + (s.qaid ? escapeHtml(ind(s.qaid)) : '—') + '</td></tr>';
+    }).join('');
+    for(let i = 0; i < opts.blanks; i++){
+      rows += '<tr class="pr-blank"><td class="c"></td><td class="nm"></td><td class="c"></td></tr>';
+    }
+    html += '<table class="pr-tbl"><colgroup><col style="width:16mm"><col><col style="width:36mm"></colgroup>' +
+      '<thead><tr class="tl"><th colspan="3"><div class="tlw"><span>حرف ' + escapeHtml(l) + '</span><small>' +
+      ind(items.length) + ' طالبة</small></div></th></tr>' +
+      '<tr class="tc"><th>م</th><th>الاسم</th><th>رقم القيد</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  });
+  html += '</section>';
+  return html;
+}
+
+let pdfMode = 'alpha';
+function applyPdfMode(){
+  const alpha = pdfMode === 'alpha';
+  document.getElementById('pdfModeQaid').classList.toggle('active', !alpha);
+  document.getElementById('pdfModeAlpha').classList.toggle('active', alpha);
+  document.getElementById('pdfList').style.display = alpha ? 'none' : '';
+  document.getElementById('pdfAlphaOpts').style.display = alpha ? '' : 'none';
+  document.getElementById('pdfNote').textContent = alpha
+    ? 'يُنشأ دليل واحد يضم جميع الطالبات مرتبين أبجدياً بغض النظر عن رقم القيد، مقسّماً بحسب الحرف الأول، ومع كل اسم قيده وصفحته.'
+    : 'يُنشأ دليل مرتب: كل قيد في صفحات مستقلة، وأسماء طلابه بالترتيب الأبجدي مع رقم الصفحة. اختر القيود ثم اضغط «إنشاء PDF» واختر «حفظ كـ PDF» من نافذة الطباعة.';
+}
+document.getElementById('pdfModeQaid').addEventListener('click', () => { pdfMode = 'qaid'; applyPdfMode(); });
+document.getElementById('pdfModeAlpha').addEventListener('click', () => { pdfMode = 'alpha'; applyPdfMode(); });
+
+function runPdfExport(){
+  const withSummary = document.getElementById('pdfSummary').checked;
+  const root = document.getElementById('printRoot');
+  if(pdfMode === 'alpha'){
+    const blanks = Math.max(0, Math.min(200, parseInt(document.getElementById('pdfBlankCount').value, 10) || 0));
+    root.innerHTML = buildAlphaDocument(withSummary, { divider: document.getElementById('pdfDivider').checked, blanks });
+  } else {
+    const selected = new Set([...document.querySelectorAll('#pdfList [data-pdf-key]')]
+      .filter(c => c.checked).map(c => c.dataset.pdfKey));
+    if(!selected.size){ showToast('اختر قيداً واحداً على الأقل'); return; }
+    root.innerHTML = buildPdfDocument(selected, withSummary);
+  }
+  document.getElementById('pdfOverlay').classList.remove('show');
+  // لا نمسح المحتوى بعد الطباعة: معاينة أندرويد تُبنى متأخرة، والمسح المبكر يجعلها بيضاء
+  const go = () => setTimeout(() => window.print(), 500);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
+}
+
+applyPdfMode();
+document.getElementById('pdfBtn').addEventListener('click', openPdfDialog);
+document.getElementById('pdfCancel').addEventListener('click', () => document.getElementById('pdfOverlay').classList.remove('show'));
+document.getElementById('pdfGo').addEventListener('click', runPdfExport);
+document.getElementById('pdfOverlay').addEventListener('click', (e) => {
+  if(e.target.id === 'pdfOverlay'){ e.target.classList.remove('show'); return; }
+  if(e.target.id === 'pdfAll'){
+    document.querySelectorAll('#pdfList [data-pdf-key]').forEach(c => c.checked = e.target.checked);
+  } else if(e.target.matches && e.target.matches('[data-pdf-key]')){
+    const boxes = [...document.querySelectorAll('#pdfList [data-pdf-key]')];
+    document.getElementById('pdfAll').checked = boxes.every(c => c.checked);
+  }
+});
+
+// ---------- تثبيت التطبيق على الجهاز ----------
+const installBtn = document.getElementById('installBtn');
+const isStandalone = () =>
+  (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent || '') && !window.MSStream;
+function refreshInstallBtn(){
+  if(isStandalone()){ installBtn.style.display = 'none'; return; }
+  if(window.__deferredInstall || isIOS) installBtn.style.display = '';
+}
+installBtn.addEventListener('click', async () => {
+  const ev = window.__deferredInstall;
+  if(ev){
+    ev.prompt();
+    try{ await ev.userChoice; }catch(e){}
+    window.__deferredInstall = null;
+    installBtn.style.display = 'none';
+  } else if(isIOS){
+    showToast('اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»');
+  } else {
+    showToast('افتح قائمة المتصفح ثم اختر «تثبيت التطبيق»');
+  }
+});
+window.addEventListener('installready', refreshInstallBtn);
+window.addEventListener('appinstalled', () => {
+  window.__deferredInstall = null;
+  installBtn.style.display = 'none';
+  showToast('تم تثبيت التطبيق');
+});
+refreshInstallBtn();
+
+// ---------- البحث الصوتي ----------
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognizer = null;
+let listening = false;
+
+function setListening(on){
+  listening = on;
+  const b = document.getElementById('micBtn');
+  b.classList.toggle('listening', on);
+  document.getElementById('searchInput').placeholder = on ? 'تحدّث الآن… انطق اسم الطالبة' : 'ابحث باسم الطالبة…';
+}
+
+function cleanSpoken(s){
+  return (s || '')
+    .replace(/[.,،؟?!؛:"'«»()\-_]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function startVoiceSearch(){
+  if(!SpeechRec){
+    showToast('المتصفح لا يدعم البحث الصوتي — استخدم Chrome أو Safari الحديث');
+    return;
+  }
+  if(listening && recognizer){ recognizer.stop(); return; }
+  if(!navigator.onLine){
+    showToast('البحث الصوتي يحتاج اتصالاً بالإنترنت — اكتب الاسم يدوياً');
+    return;
+  }
+
+  recognizer = new SpeechRec();
+  recognizer.lang = 'ar-IQ';
+  recognizer.interimResults = true;
+  recognizer.continuous = false;
+  recognizer.maxAlternatives = 3;
+
+  const input = document.getElementById('searchInput');
+  let finalText = '';
+
+  recognizer.onstart = () => setListening(true);
+  recognizer.onresult = (ev) => {
+    let interim = '';
+    for(let i = ev.resultIndex; i < ev.results.length; i++){
+      const r = ev.results[i];
+      if(r.isFinal) finalText = r[0].transcript;   // الأفضل ثقةً
+      else interim += r[0].transcript;
+    }
+    const shown = cleanSpoken(finalText || interim);
+    if(shown){
+      input.value = shown;
+      clearTimeout(debounceTimer);
+      renderResults(shown);   // النتائج تظهر أثناء النطق
+    }
+  };
+  recognizer.onerror = (ev) => {
+    const msgs = {
+      'not-allowed': 'لم يُسمح باستخدام الميكروفون — فعّله من إعدادات المتصفح',
+      'service-not-allowed': 'لم يُسمح باستخدام الميكروفون — فعّله من إعدادات المتصفح',
+      'no-speech': 'لم أسمع شيئاً، حاول مرة أخرى',
+      'audio-capture': 'لا يوجد ميكروفون متاح',
+      'network': 'تعذر الاتصال بخدمة التعرف على الصوت'
+    };
+    if(ev.error !== 'aborted') showToast(msgs[ev.error] || 'تعذر التعرف على الصوت');
+  };
+  recognizer.onend = () => {
+    setListening(false);
+    const v = cleanSpoken(input.value);
+    if(v){ input.value = v; renderResults(v); }
+  };
+
+  try{ recognizer.start(); }catch(e){ setListening(false); }
+}
+
+document.getElementById('micBtn').addEventListener('click', startVoiceSearch);
+if(!SpeechRec) document.getElementById('micBtn').style.opacity = '.45';
+
+document.getElementById('results').innerHTML = '<div class="loading">جارِ تحميل السجل…</div>';
+loadStudents();
+window.__appReady = true;
+
+window.addEventListener('online', () => {
+  updateStatus();
+  showToast('عاد الاتصال — جارِ المزامنة…');
+  syncWithServer(false);
+});
+window.addEventListener('offline', () => {
+  updateStatus();
+  showToast('لا يوجد اتصال — يعمل الموقع بنسخة محلية');
+});
+setInterval(() => { if(loadQueue().length) syncWithServer(false); }, 60000);
+
+// Service Worker: يحفظ الصفحة والخطوط ومكتبات Firebase ليعمل الموقع بدون إنترنت
+if('serviceWorker' in navigator && location.protocol !== 'file:'){
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
